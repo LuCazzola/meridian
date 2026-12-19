@@ -1,19 +1,19 @@
 ---
 name: ticket
-description: Use in a repo with .meridian/meridian.toml when something should be kept for later, such as "we should someday", "note that" or "park this", or when a bug is noticed and left unfixed.
+description: Use in a repo with .skills/meridian/meridian.toml when something should be kept for later, such as "we should someday", "note that" or "park this", or when a bug is noticed and left unfixed.
 ---
 
 # Ticket
 
-Only for a repo with `.meridian/meridian.toml`; elsewhere this skill does not apply, so carry on normally.
+Only for a repo with `.skills/meridian/meridian.toml`; elsewhere this skill does not apply, so carry on normally.
 
-Keep the thought and carry on with the task at hand. Capture here; designing the idea is a separate job. The rules are in `.meridian/tickets/README.md`, the scripts in `.meridian/tools/`.
+Keep the thought and carry on with the task at hand. Capture here; designing the idea is a separate job. The rules are in `.skills/meridian/tickets/README.md`, the scripts in `.skills/meridian/tools/`.
 
 ## Steps
 
 1. **Pick the kind.** Nothing is broken yet: `idea`. Something is broken or loose: an issue, tiered `critical` (breaks a run, or may harm people, systems or data), `wanted`, or `minor`.
 2. **Separate what you know.** The issue text holds only what was observed. How to see it again goes in `--repro`; your guess at the reason goes in `--cause`.
-3. **Check the gate.** Ideas stay in the repo, so file them straight away. For an issue, read `[tickets] auto_file_issues` in `.meridian/meridian.toml` and run `gh repo view --json visibility`:
+3. **Check the gate.** Ideas stay in the repo, so file them straight away. For an issue, read `[tickets] auto_file_issues` in `.skills/meridian/meridian.toml` and run `gh repo view --json visibility`:
 
 | `auto_file_issues` | Repo | Action |
 |---|---|---|
@@ -25,4 +25,4 @@ Keep the thought and carry on with the task at hand. Capture here; designing the
 
    An issue on a public repo publishes paths and behaviour under the user's name, and that is hard to undo. The gate holds under time pressure. In a session where nobody can answer, file an `idea` instead and name the tier you would have chosen.
 
-4. **File it** with `python3 .meridian/tools/open_ticket.py`, and report the ID.
+4. **File it** with `python3 .skills/meridian/tools/open_ticket.py`, and report the ID.

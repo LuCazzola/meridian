@@ -14,7 +14,7 @@ import tomllib
 from pathlib import Path
 
 MERIDIAN = Path(__file__).resolve().parents[1]
-REPO = MERIDIAN.parent
+REPO = MERIDIAN.parents[1]  # the folder is <repo>/.skills/meridian
 IDEAS = MERIDIAN / "tickets/ideas.md"
 ALPHABET = string.ascii_lowercase + string.digits
 ISSUE_TIERS = ["critical", "wanted", "minor"]

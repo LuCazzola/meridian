@@ -12,7 +12,7 @@ Meridian is a Claude Code plugin. It writes down how a repository is developed, 
 
 ## What you get
 
-In your repository, under `.meridian/`:
+In your repository, under `.skills/meridian/` (`.skills/` is the one folder this set of plugins shares):
 
 | File | Holds |
 |---|---|

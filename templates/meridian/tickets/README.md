@@ -13,15 +13,15 @@ A ticket is a bug, loose end or idea that was noticed but not acted on.
 Open, edit and close tickets only with these scripts, run where `gh` is logged in:
 
 ```bash
-python3 .meridian/tools/open_ticket.py <critical|wanted|minor|idea> "<issue>" <path> [<path> ...] \
+python3 .skills/meridian/tools/open_ticket.py <critical|wanted|minor|idea> "<issue>" <path> [<path> ...] \
     [--title "<title>"] [--repro "<command>"] [--cause "<guess>"]
-python3 .meridian/tools/edit_ticket.py <ID|#N> [--tier <tier>] [--issue "<issue>"] [--where <path> ...] \
+python3 .skills/meridian/tools/edit_ticket.py <ID|#N> [--tier <tier>] [--issue "<issue>"] [--where <path> ...] \
     [--repro "<command>"] [--cause "<guess>"] [--verified "<evidence>"]
-python3 .meridian/tools/close_ticket.py <ID|#N> [...] [--reason "not planned"] [--comment "<why>"]  # --comment required for issues
-python3 .meridian/tools/set_state.py <#N> <state> [--comment "<why>"]
+python3 .skills/meridian/tools/close_ticket.py <ID|#N> [...] [--reason "not planned"] [--comment "<why>"]  # --comment required for issues
+python3 .skills/meridian/tools/set_state.py <#N> <state> [--comment "<why>"]
 ```
 
-- An idea gets a 4-character ID (`grep <ID> .meridian/tickets/ideas.md`), an issue a number
+- An idea gets a 4-character ID (`grep <ID> .skills/meridian/tickets/ideas.md`), an issue a number
   (`gh issue view <N>`).
 - An issue keeps apart what was **Observed** (`<issue>`: facts only), how to **Reproduce** it
   (`--repro`: a command) and the **Suspected cause** (`--cause`), because the guessed cause is
@@ -35,7 +35,7 @@ python3 .meridian/tools/set_state.py <#N> <state> [--comment "<why>"]
 ## Work states
 
 An issue carries one work state at a time, as a label. `set_state.py` adds the new one and
-removes the others. The label strings are `[labels]` in `.meridian/meridian.toml`.
+removes the others. The label strings are `[labels]` in `.skills/meridian/meridian.toml`.
 
 | State | Meaning | Leaves it when |
 |---|---|---|

@@ -28,7 +28,7 @@ Kinds of test file this repository accepts: <!-- filled in by /meridian:init -->
 | ID | Rule | Why | Enforced by |
 |---|---|---|---|
 | L1 | Lint is a short, chosen list of rules, each with its reason written beside it, at a pinned linter version. | A rule nobody can explain gets disabled; an unpinned linter fails on a day nothing changed. | Judgement |
-| L2 | The pre-push hook and CI run the same commands, through `.meridian/tools/check.py`. | One definition of "the checks pass". | Hook / CI |
+| L2 | The pre-push hook and CI run the same commands, through `.skills/meridian/tools/check.py`. | One definition of "the checks pass". | Hook / CI |
 | L3 | An architecture rule (import layers, file layout, naming) is a test. | Prose about structure drifts; a test does not. | Test |
 | L4 | An API that was removed is banned by lint, with a message naming what replaced it. | It otherwise returns through old habits and old examples. | Lint |
 
@@ -41,7 +41,7 @@ Kinds of test file this repository accepts: <!-- filled in by /meridian:init -->
 | C3 | A fix closes its issue with `Fixes #N: <what fixed it>`. | The issue records the cure, not only the symptom. | Judgement |
 | C4 | A pull request merges only with the full checks green. | A red merge becomes everyone's problem. | Judgement |
 | C5 | The fast checks run before every push. | A push should not spend a CI run on what a second finds. | Hook / CI |
-| C6 | Something noticed and left unfixed becomes a ticket (`.meridian/tickets/README.md`). | Otherwise it is found again from scratch. | Judgement |
+| C6 | Something noticed and left unfixed becomes a ticket (`.skills/meridian/tickets/README.md`). | Otherwise it is found again from scratch. | Judgement |
 
 ## Design
 

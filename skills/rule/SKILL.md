@@ -1,13 +1,13 @@
 ---
 name: rule
-description: Add, change, retire or strengthen a development rule in .meridian/RULES.md.
+description: Add, change, retire or strengthen a development rule in .skills/meridian/RULES.md.
 argument-hint: "<what the rule should be>"
 disable-model-invocation: true
 ---
 
 # Rule
 
-Change `.meridian/RULES.md`. Request: $ARGUMENTS
+Change `.skills/meridian/RULES.md`. Request: $ARGUMENTS
 
 A rule has an ID, the rule, why it exists, and what enforces it. The enforcement ladder is at the top of `RULES.md`.
 

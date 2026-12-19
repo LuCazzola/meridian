@@ -25,7 +25,7 @@ class Tickets(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.repo = Path(tmp.name) / "repo"
-        self.meridian = self.repo / ".meridian"
+        self.meridian = self.repo / ".skills/meridian"
         shutil.copytree(TEMPLATES, self.meridian, ignore=shutil.ignore_patterns("__pycache__"))
         (self.meridian / "meridian.toml").write_text('source_roots = ["src"]\n')
         (self.repo / "src/pkg").mkdir(parents=True)

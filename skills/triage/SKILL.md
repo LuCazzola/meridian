@@ -1,12 +1,12 @@
 ---
 name: triage
-description: Use in a repo with .meridian/meridian.toml to move issues between work states - reproduce a needs-triage issue, ask for missing information, write acceptance checks, mark an issue ready for an agent or for a human.
+description: Use in a repo with .skills/meridian/meridian.toml to move issues between work states - reproduce a needs-triage issue, ask for missing information, write acceptance checks, mark an issue ready for an agent or for a human.
 argument-hint: "[issue number]"
 ---
 
 # Triage
 
-Only for a repo with `.meridian/meridian.toml`. The states and their meaning are in `.meridian/tickets/README.md`; move an issue only with `python3 .meridian/tools/set_state.py`.
+Only for a repo with `.skills/meridian/meridian.toml`. The states and their meaning are in `.skills/meridian/tickets/README.md`; move an issue only with `python3 .skills/meridian/tools/set_state.py`.
 
 With an issue number in `$ARGUMENTS`, triage that issue. Without one, take open issues in this order: `needs-triage` by priority tier, then issues with no work state, oldest first.
 

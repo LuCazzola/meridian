@@ -25,13 +25,14 @@ Three Claude Code plugins, each useful alone, with no concept owned twice.
 | Routines, runner, timers, sprints | pulsar | |
 | Roles (`plan`, `code`, `review`), the guard hook, the merge gate | pulsar | |
 | Sandbox, scoped token, branch protection | pulsar | |
-| Milestones and the dashboard | pulsar | |
+| Milestones and the page for the phone | pulsar | |
 
 ### How they meet without depending on each other
 
-- **A marker file per plugin** in the target repository: `docs/parallax/parallax.toml`, `.meridian/meridian.toml`, `.pulsar/config.toml`. A plugin that finds another's marker uses it; one that does not carries on.
+- **One folder for the set.** meridian and pulsar keep their files in `.skills/<plugin>/` (moved from `.meridian/` and `.pulsar/` on 2026-12-20), so a repository gets one folder for both. Parallax stays in `docs/parallax/`: it is public, and its files are docs.
+- **A marker file per plugin** in the target repository: `docs/parallax/parallax.toml`, `.skills/meridian/meridian.toml`, `.skills/pulsar/config.toml`. A plugin that finds another's marker uses it; one that does not carries on.
 - **Run-time files are committed to the target repository.** Scripts and rules work in a fresh clone with no plugin installed. pulsar depends on this.
-- **Hand-offs go through the repository, not through skill calls.** parallax has a suspicion → it runs meridian's ticket script if `.meridian/` exists, otherwise it reports the suspicion and stops. pulsar needs the checks → it reads `.meridian/meridian.toml` if present, otherwise its own `config.toml`.
+- **Hand-offs go through the repository, not through skill calls.** parallax has a suspicion → it runs meridian's ticket script if `.skills/meridian/` exists, otherwise it reports the suspicion and stops. pulsar needs the checks → it reads `.skills/meridian/meridian.toml` if present, otherwise its own `config.toml`.
 - **No `dependencies` in any `plugin.json`.** Declared dependencies install and enable each other and make a plugin fail to load when one is missing, which is the coupling to avoid.
 - **The three declare nothing about each other.** See "Distribution" for how they are still installable as a set.
 
@@ -169,7 +170,7 @@ A ticket and a task remain different things: a ticket records something noticed,
 ### Files in a target repository
 
 ```
-.meridian/
+.skills/meridian/
   meridian.toml            # marker; checks, label mapping, ticket gate
   RULES.md              # the rule tables
   tickets/
@@ -179,7 +180,7 @@ A ticket and a task remain different things: a ticket records something noticed,
     check.py            # runs the fast or full checks from meridian.toml
     open_ticket.py, edit_ticket.py, close_ticket.py
     set_state.py        # moves an issue to a work state
-.githooks/pre-push      # python3 .meridian/tools/check.py --fast
+.githooks/pre-push      # python3 .skills/meridian/tools/check.py --fast
 .github/ISSUE_TEMPLATE/bug.md
 .github/pull_request_template.md
 CLAUDE.md               # a short block between meridian markers pointing to RULES.md
@@ -199,7 +200,7 @@ auto_file_issues = "private"              # "always" | "private" | "never"
 ready-for-agent = "ready-for-agent"       # state = label string in this repository
 ```
 
-When parallax is present, its `check_docs.py` is added to `fast`, and parallax may render `.meridian/tickets/` in the docs site.
+When parallax is present, its `check_docs.py` is added to `fast`, and parallax may render `.skills/meridian/tickets/` in the docs site.
 
 ### Skills
 
@@ -219,15 +220,15 @@ Done in both working trees on 2026-12-19, uncommitted. Parallax's change is on t
 **parallax**
 
 - Remove the `ticket` skill, the ticket scripts and pages from its templates, and `[tickets]` from `parallax.toml`.
-- `sync`, `dive` and `gap` record a suspicion through `.meridian/tools/open_ticket.py` when `.meridian/` exists, and otherwise report it in their reply.
+- `sync`, `dive` and `gap` record a suspicion through `.skills/meridian/tools/open_ticket.py` when `.skills/meridian/` exists, and otherwise report it in their reply.
 - `init` gains a migration note for repositories that still hold tickets under `docs/parallax/`, pointing to `meridian:init`.
 - `sync` needed no change: it never filed tickets itself.
 
 **pulsar**
 
-- `PROTOCOL.md` loses the pull-request, commit and label conventions and the "With parallax" ticket lines; it points to `.meridian/RULES.md` and `.meridian/tickets/README.md` when present.
+- `PROTOCOL.md` loses the pull-request, commit and label conventions and the "With parallax" ticket lines; it points to `.skills/meridian/RULES.md` and `.skills/meridian/tickets/README.md` when present.
 - `RULES.md` keeps only autonomy rules (roles, protected files, merge gate, milestones, branch protection).
-- `config.toml` loses `[checks]` when `.meridian/meridian.toml` exists; the builder runs `check.py --full` before a pull request and the reviewer runs it again.
+- `config.toml` loses `[checks]` when `.skills/meridian/meridian.toml` exists; the builder runs `check.py --full` before a pull request and the reviewer runs it again.
 - The planner uses meridian's work states; the reviewer applies `RULES.md` by rule; the gardener's triage duty becomes `meridian:triage`.
 - The dashboard reads the label mapping from `meridian.toml`.
 - `init` offers `/parallax:init` and `/meridian:init` first, in that order of independence: neither is required.
@@ -246,6 +247,6 @@ Proving ground: LeRoboLab already has almost every piece by hand (ruff with reas
 ## Open decisions
 
 - **How strict the defaults are.** Built as: all default rules are offered at setup and none is silently installed. To revisit if a fixed, imposed set is wanted.
-- **Location of the ideas table.** Built as `.meridian/tickets/ideas.md`, which is hidden from casual browsing. `docs/tickets/ideas.md` would be more visible but claims a `docs/` path next to parallax.
+- **Location of the ideas table.** Built as `.skills/meridian/tickets/ideas.md`, which is hidden from casual browsing. `docs/tickets/ideas.md` would be more visible but claims a `docs/` path next to parallax.
 - **Languages.** The rule model is language-neutral; the default enforcement recipes (ruff, import-linter, pytest tiers) are Python-first, like parallax's API reference.
 - **Commit-message hook.** Not built: LeRoboLab follows the format without one. The rule stays at "Judgement" until someone wants it enforced.

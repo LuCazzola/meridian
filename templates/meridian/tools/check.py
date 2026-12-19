@@ -11,7 +11,7 @@ import tomllib
 from pathlib import Path
 
 MERIDIAN = Path(__file__).resolve().parents[1]
-REPO = MERIDIAN.parent
+REPO = MERIDIAN.parents[1]  # the folder is <repo>/.skills/meridian
 
 
 def commands(full: bool) -> list[str]:
@@ -30,7 +30,7 @@ def main() -> int:
         print("\n".join(todo))
         return 0
     if not todo:
-        print("meridian: no checks configured in .meridian/meridian.toml", file=sys.stderr)
+        print("meridian: no checks configured in .skills/meridian/meridian.toml", file=sys.stderr)
         return 0
     failed = []
     for command in todo:

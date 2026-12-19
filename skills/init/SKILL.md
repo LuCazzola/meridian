@@ -6,7 +6,9 @@ disable-model-invocation: true
 
 Install meridian in the current git repository. Templates are in `${CLAUDE_PLUGIN_ROOT}/templates`. Everything written to the repository is in English.
 
-If `.meridian/meridian.toml` exists, report what is installed and ask which part to redo; leave the rest.
+If `.skills/meridian/meridian.toml` exists, report what is installed and ask which part to redo; leave the rest. If an older `.meridian/` exists instead, move it first with `git mv .meridian .skills/meridian` and correct the path in the git hook.
+
+meridian keeps its files in `.skills/meridian/`. `.skills/` is the one folder the plugins of this set share, so a repository gets one folder for all of them.
 
 ## 1. Inspect
 
@@ -32,14 +34,14 @@ Fill `[checks]` in `meridian.toml`: `fast` holds what takes seconds (lint, a doc
 
 ## 4. Install
 
-1. Copy `templates/meridian/` to `.meridian/`. Set `source_roots` to the package roots you found.
+1. Copy `templates/meridian/` to `.skills/meridian/`. Set `source_roots` to the package roots you found.
 2. Write the agreed `RULES.md`.
-3. Hooks: with no hook setup present, copy `templates/githooks/pre-push` to `.githooks/` and ask before running `git config core.hooksPath .githooks`. With one present, add `python3 .meridian/tools/check.py` to it instead.
+3. Hooks: with no hook setup present, copy `templates/githooks/pre-push` to `.githooks/` and ask before running `git config core.hooksPath .githooks`. With one present, add `python3 .skills/meridian/tools/check.py` to it instead.
 4. Copy the issue and pull-request templates into `.github/`, merging with existing ones.
 5. Put the block from `templates/CLAUDE-stub.md` in `CLAUDE.md` (and `AGENTS.md` if the repository keeps one), between its markers.
-6. Point CI at `python3 .meridian/tools/check.py --full` where the workflow is simple enough to change safely; otherwise list the commands CI and `meridian.toml` must keep in common.
+6. Point CI at `python3 .skills/meridian/tools/check.py --full` where the workflow is simple enough to change safely; otherwise list the commands CI and `meridian.toml` must keep in common.
 
-Done when `python3 .meridian/tools/check.py --list` prints the agreed fast checks and `python3 .meridian/tools/check.py` passes, or you can name the check that fails and why.
+Done when `python3 .skills/meridian/tools/check.py --list` prints the agreed fast checks and `python3 .skills/meridian/tools/check.py` passes, or you can name the check that fails and why.
 
 ## 5. Labels
 
@@ -49,9 +51,9 @@ With `gh` available, create the priority labels (`Prio:CRITICAL`, `Prio:WANTED`,
 
 When `docs/parallax/tools/open_ticket.py` exists, the repository holds tickets set up by an older parallax. Offer to move them:
 
-1. Move every row of `docs/parallax/pages/tickets/ideas.md` into `.meridian/tickets/ideas.md`, IDs unchanged.
+1. Move every row of `docs/parallax/pages/tickets/ideas.md` into `.skills/meridian/tickets/ideas.md`, IDs unchanged.
 2. Remove `open_ticket.py`, `edit_ticket.py` and `close_ticket.py` from `docs/parallax/tools/`.
-3. Replace the two parallax ticket pages with one line pointing to `.meridian/tickets/`, and fix references to `parallax:ticket` in `CLAUDE.md`.
+3. Replace the two parallax ticket pages with one line pointing to `.skills/meridian/tickets/`, and fix references to `parallax:ticket` in `CLAUDE.md`.
 4. Run `python3 docs/parallax/tools/check_docs.py` and fix what it reports.
 
 GitHub issues need no migration: the labels and body format are the same.
