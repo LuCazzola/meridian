@@ -1,0 +1,61 @@
+---
+name: setup
+description: Set up meridian in this repository - development rules, checks, tickets and work states.
+disable-model-invocation: true
+---
+
+Install meridian in the current git repository. Templates are in `${CLAUDE_PLUGIN_ROOT}/templates`. Everything written to the repository is in English.
+
+If `.meridian/meridian.toml` exists, report what is installed and ask which part to redo; leave the rest.
+
+## 1. Inspect
+
+Read before asking anything: the languages and package layout, the linter and its config, the test runner and any tiers or markers, CI workflows, git hooks (`core.hooksPath`, `.githooks/`, a pre-commit config), issue and pull-request templates, `CLAUDE.md` and `AGENTS.md`, and the last thirty commit subjects and branch names.
+
+Done when you can say, for each default rule in `templates/meridian/RULES.md`, which of these holds:
+
+- **Already here**: the repository follows it, and you can name the evidence and what enforces it.
+- **Fits**: not followed yet, and nothing stands in the way.
+- **Does not fit**: say why.
+
+## 2. Agree on the rules
+
+Show one table: rule ID, rule, your verdict, and the enforcement you found or propose. Then ask the user to keep, edit or drop each; install nothing they did not accept. For T5, ask which kinds of test file the repository accepts.
+
+Rules already written as prose in `CLAUDE.md` or `AGENTS.md` move into `RULES.md` in its format, under "Project rules" when they are specific to this repository. A rule lives in one place: replace the prose with the meridian block from `templates/CLAUDE-stub.md`.
+
+Offer to raise a rule's enforcement where it is cheap: a lint rule to select, a line for the pull-request template. Build only what the user accepts.
+
+## 3. Agree on the checks
+
+Fill `[checks]` in `meridian.toml`: `fast` holds what takes seconds (lint, a docs check), `full` the test suite as CI runs it. When `docs/parallax/parallax.toml` exists, `python3 docs/parallax/tools/check_docs.py` belongs in `fast`.
+
+## 4. Install
+
+1. Copy `templates/meridian/` to `.meridian/`. Set `source_roots` to the package roots you found.
+2. Write the agreed `RULES.md`.
+3. Hooks: with no hook setup present, copy `templates/githooks/pre-push` to `.githooks/` and ask before running `git config core.hooksPath .githooks`. With one present, add `python3 .meridian/tools/check.py` to it instead.
+4. Copy the issue and pull-request templates into `.github/`, merging with existing ones.
+5. Put the block from `templates/CLAUDE-stub.md` in `CLAUDE.md` (and `AGENTS.md` if the repository keeps one), between its markers.
+6. Point CI at `python3 .meridian/tools/check.py --full` where the workflow is simple enough to change safely; otherwise list the commands CI and `meridian.toml` must keep in common.
+
+Done when `python3 .meridian/tools/check.py --list` prints the agreed fast checks and `python3 .meridian/tools/check.py` passes, or you can name the check that fails and why.
+
+## 5. Labels
+
+With `gh` available, create the priority labels (`Prio:CRITICAL`, `Prio:WANTED`, `Prio:MINOR`) and one label per work state in `[labels]`. Where the repository already uses other names for a state, map to them in `[labels]` and create nothing. Ask first on a public repository.
+
+## 6. Tickets from parallax
+
+When `docs/parallax/tools/open_ticket.py` exists, the repository holds tickets set up by an older parallax. Offer to move them:
+
+1. Move every row of `docs/parallax/pages/tickets/ideas.md` into `.meridian/tickets/ideas.md`, IDs unchanged.
+2. Remove `open_ticket.py`, `edit_ticket.py` and `close_ticket.py` from `docs/parallax/tools/`.
+3. Replace the two parallax ticket pages with one line pointing to `.meridian/tickets/`, and fix references to `parallax:ticket` in `CLAUDE.md`.
+4. Run `python3 docs/parallax/tools/check_docs.py` and fix what it reports.
+
+GitHub issues need no migration: the labels and body format are the same.
+
+## 7. Report
+
+List what was installed, each rule with its enforcement, and the rules left at "Judgement" that would be cheap to enforce.

@@ -1,0 +1,96 @@
+"""Runs check.py and set_state.py on a throwaway repo, with a fake `gh` on PATH that logs its calls."""
+import json
+import os
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+TEMPLATES = Path(__file__).resolve().parents[1] / "templates/meridian"
+FAKE_GH = """#!/bin/sh
+printf '%s\\n' "$*" >> "$GH_LOG"
+case "$1 $2" in
+  "issue view") cat "$GH_VIEW" ;;
+esac
+"""
+
+
+class Tools(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name) / "repo"
+        self.meridian = self.repo / ".meridian"
+        shutil.copytree(TEMPLATES, self.meridian, ignore=shutil.ignore_patterns("__pycache__"))
+        bin_dir = Path(tmp.name) / "bin"
+        bin_dir.mkdir()
+        gh = bin_dir / "gh"
+        gh.write_text(FAKE_GH)
+        gh.chmod(gh.stat().st_mode | stat.S_IXUSR)
+        self.log = Path(tmp.name) / "gh.log"
+        self.view = Path(tmp.name) / "view.json"
+        self.env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "GH_LOG": str(self.log),
+                    "GH_VIEW": str(self.view)}
+
+    def configure(self, text):
+        (self.meridian / "meridian.toml").write_text(text)
+
+    def run_tool(self, name, *args):
+        return subprocess.run([sys.executable, str(self.meridian / "tools" / name), *args],
+                              cwd=self.repo, env=self.env, capture_output=True, text=True)
+
+    def calls(self):
+        return self.log.read_text() if self.log.exists() else ""
+
+    def test_fast_runs_only_fast_checks_from_the_repo_root(self):
+        self.configure('[checks]\nfast = ["touch fast.ran"]\nfull = ["touch full.ran"]\n')
+        self.assertEqual(self.run_tool("check.py").returncode, 0)
+        self.assertTrue((self.repo / "fast.ran").exists())
+        self.assertFalse((self.repo / "full.ran").exists())
+
+    def test_full_runs_fast_then_full(self):
+        self.configure('[checks]\nfast = ["touch fast.ran"]\nfull = ["test -e fast.ran && touch full.ran"]\n')
+        self.assertEqual(self.run_tool("check.py", "--full").returncode, 0)
+        self.assertTrue((self.repo / "full.ran").exists())
+
+    def test_a_failing_check_fails_the_run_and_later_checks_still_run(self):
+        self.configure('[checks]\nfast = ["false", "touch later.ran"]\n')
+        out = self.run_tool("check.py")
+        self.assertEqual(out.returncode, 1)
+        self.assertTrue((self.repo / "later.ran").exists())
+        self.assertIn("FAIL false", out.stderr)
+
+    def test_no_checks_configured_passes_and_says_so(self):
+        self.configure("")
+        out = self.run_tool("check.py")
+        self.assertEqual(out.returncode, 0)
+        self.assertIn("no checks configured", out.stderr)
+
+    def test_set_state_adds_the_label_and_removes_other_states_only(self):
+        self.configure("")
+        self.view.write_text(json.dumps({"labels": [{"name": "ready-for-agent"}, {"name": "Prio:WANTED"}]}))
+        out = self.run_tool("set_state.py", "#7", "in-progress")
+        self.assertEqual(out.stdout.strip(), "#7 in-progress", out.stderr)
+        self.assertIn("issue edit 7 --add-label in-progress --remove-label ready-for-agent", self.calls())
+        self.assertNotIn("Prio:WANTED", self.calls().split("issue edit")[1])
+
+    def test_set_state_uses_the_repository_label_mapping(self):
+        self.configure('[labels]\nready-for-agent = "afk"\nin-review = "reviewing"\n')
+        self.view.write_text(json.dumps({"labels": [{"name": "afk"}]}))
+        self.run_tool("set_state.py", "7", "in-review")
+        self.assertIn("--add-label reviewing --remove-label afk", self.calls())
+
+    def test_handing_to_a_human_needs_the_question(self):
+        self.configure("")
+        self.view.write_text(json.dumps({"labels": []}))
+        self.assertNotEqual(self.run_tool("set_state.py", "7", "ready-for-human").returncode, 0)
+        self.assertEqual(self.calls(), "")
+        self.assertEqual(self.run_tool("set_state.py", "7", "ready-for-human", "--comment", "which port?").returncode, 0)
+        self.assertIn("issue comment 7 --body which port?", self.calls())
+
+
+if __name__ == "__main__":
+    unittest.main()

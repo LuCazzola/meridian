@@ -1,0 +1,3 @@
+- [ ] Full checks (`python3 .meridian/tools/check.py --full`) — result:
+- [ ] Tests this pull request edited, removed, loosened or marked as expected failures, and the requirement that changed (or "none"):
+- [ ] Rules in `.meridian/RULES.md` this change bends, and why (or "none"):
