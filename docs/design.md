@@ -1,6 +1,6 @@
 # meridian: design
 
-Status (2026-12-19): the plugin is written: templates, tools with tests, and the five skills. `setup` has not been run on a real repository. Parallax and pulsar have been changed in their working trees as "What changes in the other two" describes; neither change is committed or released. The name follows parallax: a meridian is the reference line measurements are taken against.
+Status (2026-12-19): the plugin is written: templates, tools with tests, and the four skills. `init` has not been run on a real repository. Parallax and pulsar have been changed in their working trees as "What changes in the other two" describes; neither change is committed or released. The name follows parallax: a meridian is the reference line measurements are taken against.
 
 ## The ecosystem
 
@@ -94,7 +94,7 @@ Derived from LeRoboLab, where the rules that hold are the ones something enforce
 
 ### Default rules
 
-Shipped as a starting set; `setup` proposes them and the user keeps, edits or drops each. Project-specific rules are added in the same format.
+Shipped as a starting set; `init` proposes them and the user keeps, edits or drops each. Project-specific rules are added in the same format.
 
 **Testing**
 
@@ -205,11 +205,10 @@ When parallax is present, its `check_docs.py` is added to `fast`, and parallax m
 
 | Skill | Invoked by | Does |
 |---|---|---|
-| `meridian:setup` | the user, once | Inspects the repository (linter, tests, CI, hooks, existing conventions), proposes the rule set, installs the files. Migrates tickets out of `docs/parallax/` when found. |
+| `meridian:init` | the user, once | Inspects the repository (linter, tests, CI, hooks, existing conventions), proposes the rule set, installs the files. Migrates tickets out of `docs/parallax/` when found. |
 | `meridian:rule` | the user | Adds, changes or retires a rule. Requires "enforced by" and offers to build it. |
 | `meridian:ticket` | the model or the user | Files something noticed and left undone. Moved from `parallax:ticket`. |
 | `meridian:triage` | the user, or pulsar's planner | Moves issues between work states: reproduces, asks for info, writes acceptance checks, marks ready. |
-| `meridian:check` | the model before a push or pull request, or pulsar's reviewer | Runs the checks, then reads the change against `RULES.md` and reports violations by rule, saying which are enforced and which are judgement. |
 
 No plugin-level hook: the git hooks in the repository run the fast checks whether or not the plugin is installed.
 
@@ -221,7 +220,7 @@ Done in both working trees on 2026-12-19, uncommitted. Parallax's change is on t
 
 - Remove the `ticket` skill, the ticket scripts and pages from its templates, and `[tickets]` from `parallax.toml`.
 - `sync`, `dive` and `gap` record a suspicion through `.meridian/tools/open_ticket.py` when `.meridian/` exists, and otherwise report it in their reply.
-- `setup` gains a migration note for repositories that still hold tickets under `docs/parallax/`, pointing to `meridian:setup`.
+- `init` gains a migration note for repositories that still hold tickets under `docs/parallax/`, pointing to `meridian:init`.
 - `sync` needed no change: it never filed tickets itself.
 
 **pulsar**
@@ -231,18 +230,18 @@ Done in both working trees on 2026-12-19, uncommitted. Parallax's change is on t
 - `config.toml` loses `[checks]` when `.meridian/meridian.toml` exists; the builder runs `check.py --full` before a pull request and the reviewer runs it again.
 - The planner uses meridian's work states; the reviewer applies `RULES.md` by rule; the gardener's triage duty becomes `meridian:triage`.
 - The dashboard reads the label mapping from `meridian.toml`.
-- `init` offers `/parallax:setup` and `/meridian:setup` first, in that order of independence: neither is required.
+- `init` offers `/parallax:init` and `/meridian:init` first, in that order of independence: neither is required.
 
 ## Build order
 
-1. **meridian core**: `setup`, `RULES.md` with the default set, `check.py`, the git hooks. Usable alone on a repository with no tickets.
-2. **Tickets move**: scripts and skill copied from parallax into meridian with tests; `meridian:setup` migration; then removed from parallax in a release that points to meridian.
+1. **meridian core**: `init`, `RULES.md` with the default set, `check.py`, the git hooks. Usable alone on a repository with no tickets.
+2. **Tickets move**: scripts and skill copied from parallax into meridian with tests; `meridian:init` migration; then removed from parallax in a release that points to meridian.
 3. **Work states and `triage`.**
-4. **`meridian:rule` and `meridian:check`.**
+4. **`meridian:rule`.**
 5. **pulsar adopts meridian**: protocol, rules, config and dashboard as listed above.
 6. **The shared marketplace repository and the bundle plugin.**
 
-Proving ground: LeRoboLab already has almost every piece by hand (ruff with reasons, architecture tests, pre-push hook, PR template, tickets, triage labels). `meridian:setup` run there should reproduce its current setup with few differences; each difference is either a gap in meridian or a rule LeRoboLab keeps for itself.
+Proving ground: LeRoboLab already has almost every piece by hand (ruff with reasons, architecture tests, pre-push hook, PR template, tickets, triage labels). `meridian:init` run there should reproduce its current setup with few differences; each difference is either a gap in meridian or a rule LeRoboLab keeps for itself.
 
 ## Open decisions
 

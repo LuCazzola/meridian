@@ -1,5 +1,5 @@
 ---
-name: setup
+name: init
 description: Set up meridian in this repository - development rules, checks, tickets and work states.
 disable-model-invocation: true
 ---

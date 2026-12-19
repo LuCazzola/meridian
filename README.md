@@ -27,9 +27,8 @@ Plus a pre-push hook, a bug template and a pull-request template.
 
 | Skill | Does |
 |---|---|
-| `meridian:setup` | Reads how the repository already works, proposes rules, installs what you accept |
+| `meridian:init` | Reads how the repository already works, proposes rules, installs what you accept |
 | `meridian:rule` | Adds or strengthens a rule, and proves its enforcement bites |
-| `meridian:check` | Runs the checks and reads a change against the rules |
 | `meridian:ticket` | Files something noticed and left undone |
 | `meridian:triage` | Moves issues between work states, up to "ready for an agent" |
 

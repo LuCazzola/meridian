@@ -21,7 +21,7 @@ Change this file through `/meridian:rule`. A rule moves up the list when somethi
 | T5 | A test file must earn its place: it is one of the kinds listed below. Extend an existing file first. | Every test is run and maintained forever. | Review question |
 | T6 | Verify end to end before calling something done, and report what was observed. | Compiling is not working. | Judgement |
 
-Kinds of test file this repository accepts: <!-- filled in by /meridian:setup -->
+Kinds of test file this repository accepts: <!-- filled in by /meridian:init -->
 
 ## Lint and architecture
 
