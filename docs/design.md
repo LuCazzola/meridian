@@ -1,6 +1,6 @@
 # meridian: design
 
-Status (2026-12-19): the plugin is written: templates, tools with tests, and the four skills. `init` has not been run on a real repository. Parallax and pulsar have been changed in their working trees as "What changes in the other two" describes; neither change is committed or released. The name follows parallax: a meridian is the reference line measurements are taken against.
+Status (2026-12-20): the plugin is written and public: templates, tools with tests, and the four skills. `init` has not been run on a real repository. Parallax and pulsar are changed as "What changes in the other two" describes, and released. The name follows parallax: a meridian is the reference line measurements are taken against.
 
 ## The ecosystem
 

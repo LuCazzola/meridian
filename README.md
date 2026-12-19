@@ -1,48 +1,83 @@
+<p align="center"><img src="assets/logo.svg" alt="Meridian logo" width="120"></p>
+
 # Meridian
 
 > **meridian**, *noun*: the line a position is measured against.
 
-Development rules that each name what enforces them, with tickets for what is left undone.
+Development rules that each name what enforces them.
 
-Meridian is a Claude Code plugin. It writes down how a repository is developed, in a form both people and agents can check a change against, and it keeps track of work that was noticed but not done.
+## A line to measure against
+
+A star has no position until you measure it against a line. A change is the same: "good" means
+nothing until there is a rule to hold it against.
+
+Most repos have such rules, but as habits. An agent cannot follow a habit it was never told.
+Meridian is a Claude Code plugin that writes the rules down, and ties each one to the thing that
+checks it.
 
 ## The hard rule
 
-**Every rule names what enforces it.** A lint rule, a test, a hook, a question in the pull-request template, or, said openly, nothing but judgement. A rule moves up that ladder when something is built to enforce it.
+**Every rule names what enforces it.**
+
+- A lint rule, a test, a hook, or a question in the pull-request template.
+- Or, said openly: nothing but judgement.
+- A rule moves up that ladder when something is built to enforce it.
+
+## Install
+
+```text
+/plugin marketplace add LuCazzola/meridian
+/plugin install meridian@meridian
+```
+
+Then, in your repo:
+
+```text
+/meridian:init
+```
 
 ## What you get
 
-In your repository, under `.skills/meridian/` (`.skills/` is the one folder this set of plugins shares):
+Everything lives in `.skills/meridian/`:
 
 | File | Holds |
 |---|---|
-| `RULES.md` | The rules, each with its reason and its enforcement: testing, lint and architecture, change flow, design, and your own |
-| `meridian.toml` | The check commands (fast and full), the ticket gate, the label names |
-| `tickets/` | How tickets work, and the ideas table |
-| `tools/` | `check.py`, and the ticket and work-state scripts. They need only Python and `gh`, not the plugin |
+| `RULES.md` | The rules, each with its reason and what enforces it |
+| `meridian.toml` | The check commands, fast and full, and the label names |
+| `tickets/` | How tickets work, and a table of ideas |
+| `tools/` | The check script and the ticket scripts. They need only Python and `gh` |
 
-Plus a pre-push hook, a bug template and a pull-request template.
+Outside that folder: a pre-push hook in `.githooks/`, and a bug template and a pull-request
+template in `.github/`.
 
 ## The skills
 
-| Skill | Does |
-|---|---|
-| `meridian:init` | Reads how the repository already works, proposes rules, installs what you accept |
-| `meridian:rule` | Adds or strengthens a rule, and proves its enforcement bites |
-| `meridian:ticket` | Files something noticed and left undone |
-| `meridian:triage` | Moves issues between work states, up to "ready for an agent" |
+| Skill | Runs | Does |
+|---|---|---|
+| `meridian:init` | Once, by you | Reads how the repo already works, proposes rules, installs what you accept |
+| `meridian:rule` | When you want a rule | Adds or strengthens a rule, and proves that its check bites |
+| `meridian:ticket` | When something is left undone | Files it: an issue, or a row in the ideas table |
+| `meridian:triage` | When issues pile up | Moves an issue between work states, up to "ready for an agent" |
 
-## Works alone, and with
+Claude starts `ticket` and `triage` by itself when the moment fits.
 
-Meridian needs nothing else. It is one of three plugins that fit together without depending on each other:
+## The set
 
-- [parallax](https://github.com/LuCazzola/parallax): documentation that follows the code.
-- meridian: how a change is made, checked and tracked.
-- [pulsar](https://github.com/LuCazzola/pulsar): agents that develop and maintain a repository unattended.
+Meridian is one of three plugins. Each works alone, and they use each other when a repo has them.
+
+- [parallax](https://github.com/LuCazzola/parallax): docs that follow the code.
+- [pulsar](https://github.com/LuCazzola/pulsar): agents that work on the repo while you sleep.
+  They obey Meridian's rules and use its work states.
+
+## Status
+
+Written and unit-tested. `init` has not run on a real repo yet. Expect faults.
 
 ## Requirements
 
-Claude Code, Python 3.11+, `git`, and `gh` for GitHub issues (without it you get the ideas table only).
+- Claude Code
+- Python 3.11+ and `git`
+- `gh` for GitHub issues. Without it you get the ideas table only
 
 ## Development
 

@@ -1,0 +1,12 @@
+{
+  "name": "meridian",
+  "owner": { "name": "Luca Cazzola" },
+  "plugins": [
+    {
+      "name": "meridian",
+      "description": "Development rules that each name what enforces them, plus tickets and work states for what is left undone.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}
