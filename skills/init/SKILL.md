@@ -45,7 +45,7 @@ Done when `python3 .skills/meridian/tools/check.py --list` prints the agreed fas
 
 ## 5. Labels
 
-With `gh` available, create the priority labels (`Prio:CRITICAL`, `Prio:WANTED`, `Prio:MINOR`) and one label per work state in `[labels]`. Where the repository already uses other names for a state, map to them in `[labels]` and create nothing. Ask first on a public repository.
+With `gh` available, create the priority labels (`Prio:CRITICAL`, `Prio:WANTED`, `Prio:MINOR`) and one label per work state, named as `[labels]` in `meridian.toml` says (the label of `ready-for-human` is `needs-human` by default). Where the repository already uses other names for a state, map to them in `[labels]` and create nothing. Ask first on a public repository.
 
 ## 6. Tickets from parallax
 

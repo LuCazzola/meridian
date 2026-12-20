@@ -163,7 +163,7 @@ meridian adds the work states, so that the life of an issue is defined in one pl
 | `changes-requested` | Review sent it back |
 | `wontfix` | Will not be actioned |
 
-The label strings are a mapping in `meridian.toml`, so a repository can keep its own names. pulsar drops its `pulsar:*` labels and moves issues through these.
+The label strings are a mapping in `meridian.toml`, so a repository can keep its own names. A state's default label is its name, with one exception: `ready-for-human` is labelled `needs-human`, which says what the state means to a person who reads the issue list. pulsar drops its `pulsar:*` labels and moves issues through these.
 
 A ticket and a task remain different things: a ticket records something noticed, a task is planned work. `ready-for-agent` is what turns either into work.
 

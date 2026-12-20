@@ -26,9 +26,14 @@ def config() -> dict:
         return tomllib.load(f)
 
 
+# A state whose default label is not its own name. `ready-for-human` means a person must act
+# or decide, and the label says so to someone who reads the issue list.
+DEFAULT_LABELS = {"ready-for-human": "needs-human"}
+
+
 def label(state: str) -> str:
-    """The label this repository uses for a work state (`[labels]` in meridian.toml)."""
-    return config().get("labels", {}).get(state, state)
+    """The label this repository uses for a work state: `[labels]` in meridian.toml, else the default."""
+    return config().get("labels", {}).get(state) or DEFAULT_LABELS.get(state, state)
 
 
 TRIAGE = label("needs-triage")

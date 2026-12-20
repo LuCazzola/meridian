@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import argparse
 
-from open_ticket import config, gh, issue_json, require_github
+from open_ticket import gh, issue_json, label, require_github
 
 STATES = ["needs-triage", "needs-info", "ready-for-agent", "ready-for-human",
           "in-progress", "in-review", "changes-requested", "wontfix"]
@@ -14,7 +14,7 @@ STATES = ["needs-triage", "needs-info", "ready-for-agent", "ready-for-human",
 def set_state(number: str, state: str, comment: str | None = None) -> str:
     require_github()
     n = number.lstrip("#")
-    labels = {s: config().get("labels", {}).get(s, s) for s in STATES}
+    labels = {s: label(s) for s in STATES}
     current = {label["name"] for label in issue_json(n, "labels")["labels"]}
     stale = [labels[s] for s in STATES if s != state and labels[s] in current]
     gh("issue", "edit", n, "--add-label", labels[state], *[a for s in stale for a in ("--remove-label", s)])

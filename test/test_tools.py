@@ -83,6 +83,17 @@ class Tools(unittest.TestCase):
         self.run_tool("set_state.py", "7", "in-review")
         self.assertIn("--add-label reviewing --remove-label afk", self.calls())
 
+    def test_ready_for_human_is_labelled_needs_human_by_default(self):
+        self.configure("")
+        self.view.write_text(json.dumps({"labels": []}))
+        self.run_tool("set_state.py", "7", "ready-for-human", "--comment", "which port?")
+        self.assertIn("issue edit 7 --add-label needs-human", self.calls())
+
+    def test_the_template_maps_ready_for_human_to_needs_human(self):
+        self.view.write_text(json.dumps({"labels": []}))
+        self.run_tool("set_state.py", "7", "ready-for-human", "--comment", "which port?")
+        self.assertIn("issue edit 7 --add-label needs-human", self.calls())
+
     def test_handing_to_a_human_needs_the_question(self):
         self.configure("")
         self.view.write_text(json.dumps({"labels": []}))
