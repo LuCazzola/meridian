@@ -100,12 +100,33 @@ class Tickets(unittest.TestCase):
         self.assertIn("nope.py", out.stderr)
         self.assertIn("not found", out.stderr)
 
-    def test_edit_verified_drops_triage_label(self):
+    def test_verified_moves_the_issue_to_the_state_the_triage_reached(self):
+        self.view_issue(["needs-triage", "Prio:WANTED"])
+        out = self.run_script("edit", "#7", "--verified", "red test", "--state", "ready-for-agent")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("Verified:** red test", self.calls())
+        self.assertIn("issue edit 7 --add-label ready-for-agent --remove-label needs-triage", self.calls())
+
+    def test_verified_without_a_state_keeps_the_work_state_and_says_so(self):
         self.view_issue(["needs-triage"])
         out = self.run_script("edit", "#7", "--verified", "red test")
         self.assertEqual(out.returncode, 0, out.stderr)
-        self.assertIn("--remove-label needs-triage", self.calls())
         self.assertIn("Verified:** red test", self.calls())
+        self.assertNotIn("--remove-label", self.calls())
+        self.assertIn("work state unchanged", out.stderr)
+
+    def test_verified_is_refused_where_it_would_be_ignored(self):
+        self.view_issue(["needs-triage"])
+        out = self.run_script("edit", "#7", "--verified", "red test", "--tier", "idea")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("would be ignored", out.stderr)
+        self.assertEqual(self.calls(), "")
+
+    def test_verified_to_a_human_needs_the_question(self):
+        self.view_issue(["needs-triage"])
+        out = self.run_script("edit", "#7", "--verified", "red test", "--state", "ready-for-human")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertEqual(self.calls(), "")
 
     def test_close_issue_requires_comment(self):
         self.assertNotEqual(self.run_script("close", "#7").returncode, 0)

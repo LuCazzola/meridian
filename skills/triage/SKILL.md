@@ -14,7 +14,7 @@ For each issue, reach exactly one outcome:
 
 | What you find | Outcome |
 |---|---|
-| It reproduces: a failing test, or a command and its output | `edit_ticket.py <#N> --verified "<evidence>"`, then continue down this table |
+| It reproduces: a failing test, or a command and its output | Continue down this table, and move it with `edit_ticket.py <#N> --verified "<evidence>" --state <state>`: the evidence and the new state go together, so the issue is never without a state |
 | It does not reproduce after a real attempt | `close_ticket.py <#N> --comment` with what you ran and saw (it closes as `not planned`) |
 | You cannot tell without a fact only the reporter has | `needs-info`, with the one question |
 | It needs a decision, a secret or hardware | `ready-for-human`, with what is needed |

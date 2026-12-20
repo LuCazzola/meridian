@@ -18,7 +18,7 @@ Open, edit and close tickets only with these scripts, run where `gh` is logged i
 python3 .skills/meridian/tools/open_ticket.py <critical|high|wanted|minor|idea> "<issue>" <path> [<path> ...] \
     [--title "<title>"] [--repro "<command>"] [--cause "<guess>"]
 python3 .skills/meridian/tools/edit_ticket.py <ID|#N> [--tier <tier>] [--issue "<issue>"] [--where <path> ...] \
-    [--repro "<command>"] [--cause "<guess>"] [--verified "<evidence>"]
+    [--repro "<command>"] [--cause "<guess>"] [--verified "<evidence>" [--state <state>] [--comment "<why>"]]
 python3 .skills/meridian/tools/close_ticket.py <ID|#N> [...] [--reason completed] [--comment "<why>"]  # --comment required for issues
 python3 .skills/meridian/tools/set_state.py <#N> <state> [--comment "<why>"]
 ```
@@ -45,7 +45,7 @@ state's label is its name, except `ready-for-human`, whose label is `needs-human
 
 | State | Meaning | Leaves it when |
 |---|---|---|
-| `needs-triage` | Not yet reproduced or evaluated. Every new issue starts here. | Evidence exists (`edit_ticket.py --verified`): a failing test, or a command and its output |
+| `needs-triage` | Not yet reproduced or evaluated. Every new issue starts here. | Evidence exists (a failing test, or a command and its output) and the triage reached a state: `edit_ticket.py --verified "<evidence>" --state <state>` |
 | `needs-info` | Waiting on whoever reported it | The question on the issue is answered |
 | `ready-for-agent` | Fully specified, with acceptance checks; an agent may take it | Someone claims it |
 | `ready-for-human` | Needs a person: a decision, a secret, hardware | The person acts and says so on the issue |

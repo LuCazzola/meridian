@@ -10,6 +10,7 @@ from open_ticket import DEFAULT_LABELS, gh, issue_json, label, require_github
 
 STATES = ["needs-triage", "needs-info", "ready-for-agent", "ready-for-human",
           "in-progress", "in-review", "changes-requested", "wontfix"]
+NEEDS_COMMENT = ("needs-info", "ready-for-human", "wontfix")  # the question, the blocker, or the reason
 
 
 def state_labels() -> set[str]:
@@ -49,6 +50,6 @@ if __name__ == "__main__":
         raise SystemExit(0)
     if not (a.number and a.state):
         p.error("give an issue number and a state")
-    if a.state in ("needs-info", "ready-for-human", "wontfix") and not a.comment:
+    if a.state in NEEDS_COMMENT and not a.comment:
         p.error(f"moving to {a.state} needs --comment: the question, the blocker, or the reason")
     print(set_state(a.number, a.state, a.comment))
