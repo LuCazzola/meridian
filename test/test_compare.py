@@ -90,6 +90,13 @@ class Compare(unittest.TestCase):
         rows = {row["id"]: row["state"] for row in result["rows"][".skills/meridian/RULES.md"]}
         self.assertEqual(rows, {"T1": "yours", "D4": "update", "L5": "new", "P1": "yours"})
 
+    def test_a_new_row_whose_id_the_repository_used_is_not_hidden(self):
+        rules = self.repo / ".skills/meridian/RULES.md"
+        rules.write_text(rules.read_text() + "| L5 | Ours, under the same ID. | Why. | Judgement |\n")
+        self.second_release()
+        result, _ = self.states()
+        self.assertEqual({row["id"]: row["state"] for row in result["rows"][".skills/meridian/RULES.md"]}["L5"], "taken")
+
     def test_a_row_changed_on_both_sides_is_changed(self):
         rules = self.repo / ".skills/meridian/RULES.md"
         rules.write_text(rules.read_text().replace("Stop and ask.", "Ask the owner."))
