@@ -14,6 +14,7 @@ FAKE_GH = """#!/bin/sh
 printf '%s\\n' "$*" >> "$GH_LOG"
 case "$1 $2" in
   "issue view") cat "$GH_VIEW" ;;
+  "label list") printf '%s' "$GH_LABELS" ;;
 esac
 """
 
@@ -76,6 +77,23 @@ class Tools(unittest.TestCase):
         self.assertEqual(out.stdout.strip(), "#7 in-progress", out.stderr)
         self.assertIn("issue edit 7 --add-label in-progress --remove-label ready-for-agent", self.calls())
         self.assertNotIn("Prio:WANTED", self.calls().split("issue edit")[1])
+
+    def test_set_state_removes_a_stray_default_name_beside_the_mapped_one(self):
+        self.configure('[labels]\nready-for-human = "needs-owner"\n')
+        self.view.write_text(json.dumps({"labels": [{"name": "ready-for-human"}, {"name": "needs-owner"},
+                                                    {"name": "needs-human"}, {"name": "Prio:HIGH"}]}))
+        self.run_tool("set_state.py", "7", "ready-for-agent")
+        edit = self.calls().split("issue edit")[1]
+        for stray in ("ready-for-human", "needs-owner", "needs-human"):
+            self.assertIn(f"--remove-label {stray}", edit)
+        self.assertNotIn("Prio:HIGH", edit)
+
+    def test_stray_lists_state_labels_under_a_name_the_repository_does_not_use(self):
+        self.configure('[labels]\nready-for-human = "needs-owner"\n')
+        out = subprocess.run([sys.executable, str(self.meridian / "tools/set_state.py"), "--stray"], cwd=self.repo,
+                             env={**self.env, "GH_LABELS": "bug\nneeds-owner\nready-for-human\nin-review\n"},
+                             capture_output=True, text=True)
+        self.assertEqual(out.stdout.split(), ["ready-for-human"], out.stderr)
 
     def test_set_state_uses_the_repository_label_mapping(self):
         self.configure('[labels]\nready-for-agent = "afk"\nin-review = "reviewing"\n')

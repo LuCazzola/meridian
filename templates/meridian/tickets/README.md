@@ -36,8 +36,10 @@ python3 .skills/meridian/tools/set_state.py <#N> <state> [--comment "<why>"]
 
 ## Work states
 
-An issue carries one work state at a time, as a label. `set_state.py` adds the new one and
-removes the others. The label strings are `[labels]` in `.skills/meridian/meridian.toml`; by default a
+An issue carries one work state at a time, as a label. Change a state only with `set_state.py`,
+never with `gh issue edit` or by hand: it adds the new label and removes every other state label
+it knows, so no issue shows two states. A state has one label in a repository;
+`set_state.py --stray` lists labels that mean a state under another name. The label strings are `[labels]` in `.skills/meridian/meridian.toml`; by default a
 state's label is its name, except `ready-for-human`, whose label is `needs-human`.
 
 | State | Meaning | Leaves it when |

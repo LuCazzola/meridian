@@ -47,6 +47,8 @@ Done when `python3 .skills/meridian/tools/check.py --list` prints the agreed fas
 
 With `gh` available, create the priority labels (`Prio:CRITICAL`, `Prio:HIGH`, `Prio:WANTED`, `Prio:MINOR`) and one label per work state, named as `[labels]` in `meridian.toml` says (the label of `ready-for-human` is `needs-human` by default). Where the repository already uses other names for a state, map to them in `[labels]` and create nothing. Ask first on a public repository.
 
+A state has one label. Run `python3 .skills/meridian/tools/set_state.py --stray`: it lists each label of the repository that means a work state under a name `[labels]` does not use (for example a literal `ready-for-human` beside `needs-human`). For each, say which issues carry it, move those issues with `set_state.py` to the state they are in, and offer to delete the label (`gh label delete <name> --yes`). Delete nothing without a yes.
+
 ## 6. Tickets from parallax
 
 When `docs/parallax/tools/open_ticket.py` exists, the repository holds tickets set up by an older parallax. Offer to move them:
