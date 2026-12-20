@@ -54,7 +54,7 @@ template in `.github/`.
 
 | Skill | Runs | Does |
 |---|---|---|
-| `meridian:init` | Once, by you | Reads how the repo already works, proposes rules, installs what you accept |
+| `meridian:init` | Once, by you, and again after a plugin update | Reads how the repo already works, proposes rules, installs what you accept. On a repo that has Meridian it shows what is new and applies what you accept |
 | `meridian:rule` | When you want a rule | Adds or strengthens a rule, and proves that its check bites |
 | `meridian:ticket` | When something is left undone | Files it: an issue, or a row in the ideas table |
 | `meridian:triage` | When issues pile up | Moves an issue between work states, up to "ready for an agent" |
@@ -71,7 +71,7 @@ Meridian is one of three plugins. Each works alone, and they use each other when
 
 ## Status
 
-Written and unit-tested. `init` has not run on a real repo yet. Expect faults.
+Unit-tested, and in use on one real repo with scheduled agents. [CHANGELOG.md](CHANGELOG.md) lists what that first run changed. Expect faults.
 
 ## Requirements
 
