@@ -74,6 +74,22 @@ class Tickets(unittest.TestCase):
         for needle in ("### Observed", "### Reproduce", "### Suspected cause", "Prio:WANTED,needs-triage", "Lead, not fact"):
             self.assertIn(needle, calls)
 
+    def test_high_is_a_tier_between_critical_and_wanted(self):
+        out = self.run_script("open", "high", "it is slow", "top.py")
+        self.assertEqual(out.stdout.strip(), "#7", out.stderr)
+        self.assertIn("Prio:HIGH,needs-triage", self.calls())
+        sys.path.insert(0, str(TEMPLATES / "tools"))
+        try:
+            from open_ticket import ISSUE_TIERS
+        finally:
+            sys.path.pop(0)
+        self.assertEqual(ISSUE_TIERS, ["critical", "high", "wanted", "minor"])
+
+    def test_retiering_to_high_removes_the_old_tier(self):
+        self.view_issue(["Prio:WANTED", "needs-triage"])
+        self.assertEqual(self.run_script("edit", "#7", "--tier", "high").returncode, 0)
+        self.assertIn("--add-label Prio:HIGH --remove-label Prio:WANTED", self.calls())
+
     def test_where_path_resolves_through_source_roots(self):
         out = self.run_script("open", "idea", "x", "pkg/a.py")
         self.assertEqual(out.returncode, 0, out.stderr)

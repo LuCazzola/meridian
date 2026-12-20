@@ -2,8 +2,10 @@
 
 A ticket is a bug, loose end or idea that was noticed but not acted on.
 
-- **Issues** (bugs and loose ends) live in GitHub Issues, labelled by priority tier:
+- **Issues** (bugs and loose ends) live in GitHub Issues, labelled by priority tier. Work is taken
+  in this order:
     - `Prio:CRITICAL`: breaks a run, or may harm people, systems or data.
+    - `Prio:HIGH`: to be solved first, though it breaks nothing.
     - `Prio:WANTED`: relevant features worth doing, but not urgent.
     - `Prio:MINOR`: small, cheap fixes: stale references, noisy logs, cosmetic gaps.
 - **Ideas** (proposed changes and things worth investigating; nothing is broken yet) live in the
@@ -13,7 +15,7 @@ A ticket is a bug, loose end or idea that was noticed but not acted on.
 Open, edit and close tickets only with these scripts, run where `gh` is logged in:
 
 ```bash
-python3 .skills/meridian/tools/open_ticket.py <critical|wanted|minor|idea> "<issue>" <path> [<path> ...] \
+python3 .skills/meridian/tools/open_ticket.py <critical|high|wanted|minor|idea> "<issue>" <path> [<path> ...] \
     [--title "<title>"] [--repro "<command>"] [--cause "<guess>"]
 python3 .skills/meridian/tools/edit_ticket.py <ID|#N> [--tier <tier>] [--issue "<issue>"] [--where <path> ...] \
     [--repro "<command>"] [--cause "<guess>"] [--verified "<evidence>"]

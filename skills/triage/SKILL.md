@@ -8,7 +8,7 @@ argument-hint: "[issue number]"
 
 Only for a repo with `.skills/meridian/meridian.toml`. The states and their meaning are in `.skills/meridian/tickets/README.md`; move an issue only with `python3 .skills/meridian/tools/set_state.py`.
 
-With an issue number in `$ARGUMENTS`, triage that issue. Without one, take open issues in this order: `needs-triage` by priority tier, then issues with no work state, oldest first.
+With an issue number in `$ARGUMENTS`, triage that issue. Without one, take open issues in this order: `needs-triage` by priority tier (`Prio:CRITICAL`, `Prio:HIGH`, `Prio:WANTED`, `Prio:MINOR`), then issues with no work state, oldest first.
 
 For each issue, reach exactly one outcome:
 

@@ -144,7 +144,7 @@ Docs rules are parallax's and are not restated here.
 
 The ticket system moves from parallax unchanged in behaviour:
 
-- **Issues** on GitHub with one priority tier (`Prio:CRITICAL`, `Prio:WANTED`, `Prio:MINOR`) and `needs-triage` until reproduced.
+- **Issues** on GitHub with one priority tier (`Prio:CRITICAL`, `Prio:HIGH`, `Prio:WANTED`, `Prio:MINOR`, the order work is taken in) and `needs-triage` until reproduced.
 - **Ideas** in a table in the repository, reviewed in the same pull request as the code they concern.
 - **Observed, Reproduce and Suspected cause** kept apart; every ticket is a lead, not a fact.
 - **The filing gate** (`auto_file_issues`): ask before publishing an issue on a public repository. Unattended sessions file an idea instead.

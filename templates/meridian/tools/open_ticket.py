@@ -17,7 +17,7 @@ MERIDIAN = Path(__file__).resolve().parents[1]
 REPO = MERIDIAN.parents[1]  # the folder is <repo>/.skills/meridian
 IDEAS = MERIDIAN / "tickets/ideas.md"
 ALPHABET = string.ascii_lowercase + string.digits
-ISSUE_TIERS = ["critical", "wanted", "minor"]
+ISSUE_TIERS = ["critical", "high", "wanted", "minor"]  # the order work is taken in
 TIERS = ISSUE_TIERS + ["idea"]
 
 

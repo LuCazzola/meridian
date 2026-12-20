@@ -11,7 +11,7 @@ Keep the thought and carry on with the task at hand. Capture here; designing the
 
 ## Steps
 
-1. **Pick the kind.** Nothing is broken yet: `idea`. Something is broken or loose: an issue, tiered `critical` (breaks a run, or may harm people, systems or data), `wanted`, or `minor`.
+1. **Pick the kind.** Nothing is broken yet: `idea`. Something is broken or loose: an issue, tiered `critical` (breaks a run, or may harm people, systems or data), `high` (to be solved first, though it breaks nothing), `wanted`, or `minor`.
 2. **Separate what you know.** The issue text holds only what was observed. How to see it again goes in `--repro`; your guess at the reason goes in `--cause`.
 3. **Check the gate.** Ideas stay in the repo, so file them straight away. For an issue, read `[tickets] auto_file_issues` in `.skills/meridian/meridian.toml` and run `gh repo view --json visibility`:
 
