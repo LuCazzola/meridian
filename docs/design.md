@@ -1,6 +1,6 @@
 # meridian: design
 
-Status (2026-12-20): the plugin is written and public: templates, tools with tests, and the four skills. `init` has not been run on a real repository. Parallax and pulsar are changed as "What changes in the other two" describes, and released. The name follows parallax: a meridian is the reference line measurements are taken against.
+Status (2026-12-20): version 0.2.0. The plugin is public: templates, tools with tests, and the four skills. `init` ran on one real repository with scheduled agents; `CHANGELOG.md` lists what that run changed. Parallax and pulsar are changed as "What changes in the other two" describes, and released. The name follows parallax: a meridian is the reference line measurements are taken against.
 
 ## The ecosystem
 
@@ -216,6 +216,8 @@ When parallax is present, its `check_docs.py` is added to `fast`, and parallax m
 | `meridian:triage` | the user, or pulsar's planner | Moves issues between work states: reproduces, asks for info, writes acceptance checks, marks ready. |
 
 No plugin-level hook: the git hooks in the repository run the fast checks whether or not the plugin is installed.
+
+**Updating an installed repository.** `init` run again is the update path. `meridian.toml` records the plugin version that set the repository up. `scripts/compare.py` puts each installed file in one of these states: the same as its template, an older template nobody touched (replace it), changed by the user only (leave it), or changed on both sides (show the diff). It tells an older template from a user's edit by the hashes in `templates.lock.json`, one entry per release. `RULES.md` is compared row by row and `meridian.toml` key by key, because both hold the repository's own choices. Nothing is replaced without a yes.
 
 ## What changes in the other two
 

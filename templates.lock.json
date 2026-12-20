@@ -1,0 +1,86 @@
+{
+ "0.1.0": {
+  "files": {
+   "CLAUDE-stub.md": "1332ceb304b8235f",
+   "githooks/pre-push": "d35c5e88536c103e",
+   "github/ISSUE_TEMPLATE/bug.md": "de622b7d200e8a02",
+   "github/pull_request_template.md": "c8ee0b290de09459",
+   "meridian/RULES.md": "7af54e9cbe2c90d2",
+   "meridian/meridian.toml": "a300954ed5826e3f",
+   "meridian/tickets/README.md": "20ba4b31de66fdba",
+   "meridian/tickets/ideas.md": "8f581b2e37092b6e",
+   "meridian/tools/check.py": "027bcf87b96879e2",
+   "meridian/tools/close_ticket.py": "6b134ceac5c330c4",
+   "meridian/tools/edit_ticket.py": "98db7977c6a7a1d4",
+   "meridian/tools/open_ticket.py": "06c8245644273587",
+   "meridian/tools/set_state.py": "e2f71f299f5b29cf"
+  },
+  "rows": {
+   "meridian/RULES.md": {
+    "T1": "2cb35af92221fdad",
+    "T2": "6c066a76d30da31c",
+    "T3": "a79e17e5c80c022b",
+    "T4": "272e70a3c53a18eb",
+    "T5": "b68e77e726afcd21",
+    "T6": "67cefdea89f4ee50",
+    "L1": "d3da832233b6c533",
+    "L2": "cfd766907c965894",
+    "L3": "42400fa73635f537",
+    "L4": "64660ab4b263afad",
+    "C1": "48aa3d2bf66015f4",
+    "C2": "07b133ce8ab114ae",
+    "C3": "72cf91663c455f50",
+    "C4": "80cfb552be61ca0b",
+    "C5": "aaa9a3033d4ac2b5",
+    "C6": "dd99193cd76ef972",
+    "D1": "da1cd12435b679b9",
+    "D2": "a056f38a95f6e260",
+    "D3": "81656751490557c9",
+    "D4": "3f08b56c5d66da9e"
+   }
+  }
+ },
+ "0.2.0": {
+  "files": {
+   "githooks/pre-push": "d35c5e88536c103e",
+   "github/ISSUE_TEMPLATE/bug.md": "ff78d23eec85a5b4",
+   "github/pull_request_template.md": "c8ee0b290de09459",
+   "meridian/RULES.md": "f2c67c94e48674b0",
+   "meridian/meridian.toml": "3a5831a317d1394d",
+   "meridian/tickets/README.md": "36d00bf5b972bcb9",
+   "meridian/tickets/ideas.md": "8f581b2e37092b6e",
+   "meridian/tools/check.py": "027bcf87b96879e2",
+   "meridian/tools/check_rules.py": "1e5e1e8e0ac180cb",
+   "meridian/tools/close_ticket.py": "5beab6bb9bc86f5a",
+   "meridian/tools/edit_ticket.py": "078b62509ff68afd",
+   "meridian/tools/open_ticket.py": "e007123df04b9ce5",
+   "meridian/tools/set_state.py": "c9f1c237f5bbce7d",
+   "CLAUDE-stub.md": "1332ceb304b8235f"
+  },
+  "rows": {
+   "meridian/RULES.md": {
+    "T1": "2cb35af92221fdad",
+    "T2": "6c066a76d30da31c",
+    "T3": "a79e17e5c80c022b",
+    "T4": "272e70a3c53a18eb",
+    "T5": "b68e77e726afcd21",
+    "T6": "67cefdea89f4ee50",
+    "L1": "d3da832233b6c533",
+    "L2": "cfd766907c965894",
+    "L3": "42400fa73635f537",
+    "L4": "64660ab4b263afad",
+    "L5": "49712590b2b65899",
+    "C1": "48aa3d2bf66015f4",
+    "C2": "07b133ce8ab114ae",
+    "C3": "72cf91663c455f50",
+    "C4": "80cfb552be61ca0b",
+    "C5": "aaa9a3033d4ac2b5",
+    "C6": "dd99193cd76ef972",
+    "D1": "da1cd12435b679b9",
+    "D2": "a056f38a95f6e260",
+    "D3": "81656751490557c9",
+    "D4": "c632d4a8f32db467"
+   }
+  }
+ }
+}

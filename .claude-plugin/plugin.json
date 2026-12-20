@@ -1,7 +1,7 @@
 {
   "name": "meridian",
   "description": "Development rules that each name what enforces them, plus tickets and work states for what is left undone.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": { "name": "Luca Cazzola" },
   "repository": "https://github.com/LuCazzola/meridian",
   "license": "MIT",

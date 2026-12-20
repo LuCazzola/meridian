@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 Install meridian in the current git repository. Templates are in `${CLAUDE_PLUGIN_ROOT}/templates`. Everything written to the repository is in English.
 
-If `.skills/meridian/meridian.toml` exists, report what is installed and ask which part to redo; leave the rest. If an older `.meridian/` exists instead, move it first with `git mv .meridian .skills/meridian` and correct the path in the git hook.
+If `.skills/meridian/meridian.toml` exists, meridian is installed: this is an update. Do "Update" at the end of this file instead of steps 1 to 9. If an older `.meridian/` exists instead, move it first with `git mv .meridian .skills/meridian`, correct the path in the git hook, and then update.
 
 meridian keeps its files in `.skills/meridian/`. `.skills/` is the one folder the plugins of this set share, so a repository gets one folder for all of them.
 
@@ -49,7 +49,7 @@ Say the consequence plainly: where the gate asks first, scheduled agents open no
 
 ## 5. Install
 
-1. Copy `templates/meridian/` to `.skills/meridian/`. Set `source_roots` to the package roots you found, and `[tickets] auto_file_issues` to the agreed value.
+1. Copy `templates/meridian/` to `.skills/meridian/`. Set `source_roots` to the package roots you found, and `[tickets] auto_file_issues` to the agreed value. Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/compare.py" --stamp`: it records the plugin version in `meridian.toml`, so a later run can tell what is new.
 2. Write the agreed `RULES.md`.
 3. Hooks: with no hook setup present, copy `templates/githooks/pre-push` to `.githooks/` and ask before running `git config core.hooksPath .githooks`. With one present, add `python3 .skills/meridian/tools/check.py` to it instead.
 4. Copy the issue and pull-request templates into `.github/`, merging with existing ones.
@@ -94,3 +94,21 @@ GitHub issues need no migration: the labels and body format are the same.
 ## 9. Report
 
 List what was installed, each rule with its enforcement, and the rules left at "Judgement" that would be cheap to enforce.
+
+## Update
+
+For a repository where meridian is already installed. Nothing is replaced without a yes, and a file the user changed is never overwritten unseen.
+
+1. **Compare.** Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/compare.py"`, and read `${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md` from the installed version up. Tell the user the installed version and the plugin's, then what is new in a few lines, then three lists:
+   - **The same**: a count.
+   - **Changed by the user**: `yours` (the template did not change: it stays) and `changed` (the template changed too).
+   - **New or changed in the templates**: `new` and `update` (the user never touched these).
+2. **Files.** Offer `new` and `update` together; on a yes, `compare.py --apply <path> …`. For each `changed` file show `compare.py --diff <path>` and let the user take the template, keep theirs, or merge the two by hand. `yours` and `data` stay.
+3. **Rules.** `RULES.md` is the user's, so it is compared row by row. For each row marked `update`, `new` or `changed`, show the installed row and the template's row together and replace or add it only on a yes. A rule the user dropped on purpose shows as `new`: ask once, and leave it out if they say so.
+4. **Configuration.** Add each key that `meridian.toml` lacks, with the template's default and comment. Then the labels on GitHub, each after a yes:
+   - **A renamed default.** When `[labels]` maps `ready-for-human` to another name than `needs-human`, offer the rename. `gh api -X PATCH "repos/{owner}/{repo}/labels/<old name>" -f new_name=needs-human` renames the label and keeps it on its issues; then change the `[labels]` line. A user who keeps their own name keeps it.
+   - **New labels.** Create what is missing: `Prio:HIGH`, and the label of each state added since (`blocked`).
+   - **Stray labels**, as step 6 describes.
+5. **Checks.** Offer `python3 .skills/meridian/tools/check_rules.py` for the fast checks when it is not there, and the docs-build form of step 3.
+6. **What the first setup did not do.** Do step 4 when `auto_file_issues` was never asked as a question (every install before 0.2.0), and step 7 again for the issues opened since the last run.
+7. **Finish.** `python3 .skills/meridian/tools/check.py` passes, or you name the check that fails and why. Then run `compare.py --stamp`, and report what was replaced, what was kept and what is left open.

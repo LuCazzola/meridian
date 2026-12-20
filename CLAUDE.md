@@ -11,6 +11,7 @@ Meridian is a Claude Code plugin: development rules that each name what enforces
 - `python3 -m unittest discover -s test` runs all tests.
 - `python3 -m unittest test.test_tools.Tools.test_full_runs_fast_then_full` runs one.
 - `claude plugin validate .` validates the plugin.
+- `python3 scripts/compare.py --record` stores the hashes of the current templates in `templates.lock.json`. Run it after any change under `templates/`; a test fails until you do.
 - `claude --plugin-dir .` loads it locally; skills appear as `/meridian:<skill>`.
 
 ## Architecture
@@ -19,6 +20,8 @@ Meridian is a Claude Code plugin: development rules that each name what enforces
 - `tools/open_ticket.py` is the shared module: the other ticket scripts and `set_state.py` import its `gh`, `config` and `label` helpers. Tests run the scripts as subprocesses in a throwaway repository with a fake `gh` on the PATH that logs its calls.
 - The ticket scripts came from parallax 0.5.0 (`templates/docs/parallax/tools/`). Keep their behaviour and output format compatible until parallax has dropped its copies, so repositories can migrate without rewriting issues.
 - `templates/meridian/RULES.md` is the default rule set. Every rule row needs an "Enforced by" value from the ladder at the top of that file.
+
+- `scripts/compare.py` is the update path: `/meridian:init` on an installed repository runs it to tell a file the user changed from one that is only older. It knows an older template by its hash in `templates.lock.json`, one entry per released version. A release bumps the version in `plugin.json` and `marketplace.json`, adds its section to `CHANGELOG.md`, and records the hashes.
 
 ## Boundaries with the sibling plugins
 
