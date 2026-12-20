@@ -20,6 +20,6 @@ A rule has an ID, the rule, why it exists, and what enforces it. The enforcement
    - **Review question**: add a line to the pull-request template.
    - **Judgement**: accept it only after saying why none of the above fits.
 4. **Prove the enforcement bites.** Break the rule on purpose, watch the check fail, undo the break. Report what you saw.
-5. **Write the row**, with the next free ID in its section. Retiring a rule removes the row and its enforcement together.
+5. **Write the row**, with the next free ID in its section. A row enforced by a test names it in backticks: ``Test: `test_name` ``. Retiring a rule removes the row and its enforcement together. Then run `python3 .skills/meridian/tools/check_rules.py`: it must pass.
 
 Report the rule, where it now sits on the ladder, and what existing code breaks it today, as a count and a few examples. Fixing those is a separate change; offer it.

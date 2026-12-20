@@ -179,6 +179,7 @@ A ticket and a task remain different things: a ticket records something noticed,
     ideas.md            # the ideas table
   tools/
     check.py            # runs the fast or full checks from meridian.toml
+    check_rules.py      # fails when a rule names no check, or cites a test that does not exist
     open_ticket.py, edit_ticket.py, close_ticket.py
     set_state.py        # moves an issue to a work state
 .githooks/pre-push      # python3 .skills/meridian/tools/check.py --fast

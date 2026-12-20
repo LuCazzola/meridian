@@ -45,7 +45,7 @@ Everything lives in `.skills/meridian/`:
 | `RULES.md` | The rules, each with its reason and what enforces it |
 | `meridian.toml` | The check commands, fast and full, and the label names |
 | `tickets/` | How tickets work, and a table of ideas |
-| `tools/` | The check script and the ticket scripts. They need only Python and `gh` |
+| `tools/` | The check script, the rule-table check and the ticket scripts. They need only Python and `gh` |
 
 Outside that folder: a pre-push hook in `.githooks/`, and a bug template and a pull-request
 template in `.github/`.

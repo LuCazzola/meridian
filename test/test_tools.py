@@ -72,6 +72,42 @@ class Tools(unittest.TestCase):
         self.assertEqual(out.returncode, 0)
         self.assertIn("no checks configured", out.stderr)
 
+    def write_rules(self, *enforced):
+        rows = "".join(f"| T{i} | A rule. | A reason. | {cell} |\n" for i, cell in enumerate(enforced, 1))
+        (self.meridian / "RULES.md").write_text("| ID | Rule | Why | Enforced by |\n|---|---|---|---|\n" + rows)
+
+    def test_the_shipped_rule_table_passes_its_own_check(self):
+        out = self.run_tool("check_rules.py")
+        self.assertEqual((out.returncode, out.stdout.strip()), (0, "rules check passed"), out.stderr)
+
+    def test_a_rule_that_names_no_check_fails(self):
+        self.configure("")
+        self.write_rules("Judgement: no check sees intent.", "", "somebody will look")
+        out = self.run_tool("check_rules.py")
+        self.assertEqual(out.returncode, 1)
+        self.assertNotIn("T1:", out.stdout)
+        self.assertIn("T2:", out.stdout)
+        self.assertIn("T3:", out.stdout)
+
+    def test_a_rule_that_cites_a_missing_test_fails(self):
+        self.configure('[rules]\ntests = ["tests/*.py"]\n')
+        (self.repo / "tests").mkdir()
+        (self.repo / "tests/test_rules.py").write_text("def test_layers_stay_apart():\n    pass\n")
+        self.write_rules("Test: `test_layers_stay_apart`", "Test: `test_gone`")
+        out = self.run_tool("check_rules.py")
+        self.assertEqual(out.returncode, 1)
+        self.assertEqual(out.stdout.strip(), "T2: cites the test `test_gone`, which does not exist")
+
+    def test_a_rule_test_that_no_rule_cites_fails(self):
+        self.configure('[rules]\ntests = ["tests/*.py"]\nrule_tests = ["tests/test_rules.py"]\n')
+        (self.repo / "tests").mkdir()
+        (self.repo / "tests/test_rules.py").write_text("def test_cited():\n    pass\n\ndef test_orphan():\n    pass\n")
+        self.write_rules("Test: `test_cited`")
+        out = self.run_tool("check_rules.py")
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("tests/test_rules.py: `test_orphan` is a rule test that no row of RULES.md cites", out.stdout)
+        self.assertNotIn("test_cited", out.stdout)
+
     def test_set_state_adds_the_label_and_removes_other_states_only(self):
         self.configure("")
         self.view.write_text(json.dumps({"labels": [{"name": "ready-for-agent"}, {"name": "Prio:WANTED"}]}))
