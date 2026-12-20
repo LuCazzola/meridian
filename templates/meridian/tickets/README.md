@@ -21,6 +21,8 @@ python3 .skills/meridian/tools/edit_ticket.py <ID|#N> [--tier <tier>] [--issue "
     [--repro "<command>"] [--cause "<guess>"] [--verified "<evidence>" [--state <state>] [--comment "<why>"]]
 python3 .skills/meridian/tools/close_ticket.py <ID|#N> [...] [--reason completed] [--comment "<why>"]  # --comment required for issues
 python3 .skills/meridian/tools/set_state.py <#N> <state> [--comment "<why>"]
+python3 .skills/meridian/tools/set_state.py <#N> blocked --blocked-by <#M> [<#M> ...]
+python3 .skills/meridian/tools/set_state.py --unblock    # release what no longer waits
 ```
 
 - An idea gets a 4-character ID (`grep <ID> .skills/meridian/tickets/ideas.md`), an issue a number
@@ -49,10 +51,15 @@ state's label is its name, except `ready-for-human`, whose label is `needs-human
 | `needs-info` | Waiting on whoever reported it | The question on the issue is answered |
 | `ready-for-agent` | Fully specified, with acceptance checks; an agent may take it | Someone claims it |
 | `ready-for-human` | Needs a person: a decision, a secret, hardware | The person acts and says so on the issue |
+| `blocked` | Waits for another issue to close: a missing tool, missing data, a failing check | Every blocker is closed: `set_state.py --unblock` moves it to `ready-for-agent` if it was ready or claimed, else to `needs-triage` |
 | `in-progress` | Claimed; a branch exists | Its pull request opens |
 | `in-review` | Pull request open | It merges, or review sends it back |
 | `changes-requested` | Review found problems | The same branch is reworked |
 | `wontfix` | Will not be actioned | — |
+
+An issue that waits for another issue is `blocked`, never `ready-for-human`: a person is asked only
+for what only a person can give. `set_state.py <#N> blocked --blocked-by <#M>` writes the comment
+`Blocked by #M.` that `--unblock` reads later.
 
 An issue is `ready-for-agent` only when it states **acceptance checks**: commands or observable
 results that someone who did not write the code can verify.

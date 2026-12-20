@@ -76,7 +76,7 @@ if __name__ == "__main__":
     p.add_argument("--cause", help="issues only: replaces the Suspected cause")
     p.add_argument("--verified", metavar="EVIDENCE",
                    help="issues only: comments the evidence (red test, command + output)")
-    p.add_argument("--state", choices=[s for s in STATES if s != "needs-triage"],
+    p.add_argument("--state", choices=[s for s in STATES if s not in ("needs-triage", "blocked")],
                    help="with --verified: the work state the triage reached; without it the issue keeps its state")
     p.add_argument("--comment", help=f"with --state: why, required for {', '.join(NEEDS_COMMENT)}")
     a = p.parse_args()

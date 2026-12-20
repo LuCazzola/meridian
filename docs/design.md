@@ -158,6 +158,7 @@ meridian adds the work states, so that the life of an issue is defined in one pl
 | `needs-info` | Waiting on the reporter |
 | `ready-for-agent` | Fully specified, with acceptance checks; an agent may take it |
 | `ready-for-human` | Needs a person: a decision, a secret, hardware |
+| `blocked` | Waits for another issue to close; `set_state.py --unblock` releases it |
 | `in-progress` | Claimed; a branch exists |
 | `in-review` | Pull request open |
 | `changes-requested` | Review sent it back |

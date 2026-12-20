@@ -13,7 +13,9 @@ TEMPLATES = Path(__file__).resolve().parents[1] / "templates/meridian"
 FAKE_GH = """#!/bin/sh
 printf '%s\\n' "$*" >> "$GH_LOG"
 case "$1 $2" in
-  "issue view") cat "$GH_VIEW" ;;
+  "issue view") if [ -e "$GH_VIEW.$3" ]; then cat "$GH_VIEW.$3"; else cat "$GH_VIEW"; fi ;;
+  "issue list") cat "$GH_VIEW.list" 2>/dev/null ;;
+  "repo view") : ;;
   "label list") printf '%s' "$GH_LABELS" ;;
 esac
 """
@@ -94,6 +96,39 @@ class Tools(unittest.TestCase):
                              env={**self.env, "GH_LABELS": "bug\nneeds-owner\nready-for-human\nin-review\n"},
                              capture_output=True, text=True)
         self.assertEqual(out.stdout.split(), ["ready-for-human"], out.stderr)
+
+    def view_n(self, number, **fields):
+        Path(f"{self.view}.{number}").write_text(json.dumps(fields))
+
+    def test_blocked_names_its_blocker_and_the_state_it_had(self):
+        self.configure("")
+        self.view.write_text(json.dumps({"labels": [{"name": "in-progress"}]}))
+        out = self.run_tool("set_state.py", "7", "blocked", "--blocked-by", "#3", "9")
+        self.assertEqual(out.stdout.strip(), "#7 blocked", out.stderr)
+        self.assertIn("issue edit 7 --add-label blocked --remove-label in-progress", self.calls())
+        self.assertIn("issue comment 7 --body Blocked by #3, #9. Was: in-progress.", self.calls())
+
+    def test_blocked_needs_a_blocker_and_only_blocked_takes_one(self):
+        self.configure("")
+        self.view.write_text(json.dumps({"labels": []}))
+        self.assertNotEqual(self.run_tool("set_state.py", "7", "blocked").returncode, 0)
+        self.assertNotEqual(self.run_tool("set_state.py", "7", "in-review", "--blocked-by", "3").returncode, 0)
+        self.assertNotIn("issue edit", self.calls())
+
+    def test_unblock_releases_only_issues_whose_blockers_are_all_closed(self):
+        self.configure("")
+        Path(f"{self.view}.list").write_text(json.dumps([{"number": 7}, {"number": 8}, {"number": 9}]))
+        note = lambda text: [{"body": "**builder**\n\nearlier"}, {"body": text}]
+        self.view_n(7, labels=[{"name": "blocked"}], comments=note("Blocked by #3. Was: in-progress."))
+        self.view_n(8, labels=[{"name": "blocked"}], comments=note("Blocked by #3, #4. Was: ready-for-agent."))
+        self.view_n(9, labels=[{"name": "blocked"}], comments=note("Blocked by #3."))
+        self.view_n(3, state="CLOSED")
+        self.view_n(4, state="OPEN")
+        out = self.run_tool("set_state.py", "--unblock")
+        self.assertEqual(out.stdout.splitlines(), ["#7 ready-for-agent", "#9 needs-triage"], out.stderr)
+        self.assertIn("issue edit 7 --add-label ready-for-agent --remove-label blocked", self.calls())
+        self.assertIn("issue comment 7 --body Unblocked: #3 closed.", self.calls())
+        self.assertNotIn("issue edit 8", self.calls())
 
     def test_set_state_uses_the_repository_label_mapping(self):
         self.configure('[labels]\nready-for-agent = "afk"\nin-review = "reviewing"\n')
