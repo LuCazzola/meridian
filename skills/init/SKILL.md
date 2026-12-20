@@ -76,6 +76,8 @@ An issue with no priority label or no work state is invisible to the triage and 
 3. Show the whole proposal as one table: issue, title, labels to add, labels to remove, body rewritten or not. The user may strike rows. Apply nothing before a yes.
 4. Apply it: a priority label with `gh issue edit <n> --add-label … --remove-label …`, a body with `gh issue edit <n> --body-file <file>`, and a work state only with `python3 .skills/meridian/tools/set_state.py` (for `blocked`, with `--blocked-by`).
 
+**Goal labels.** The milestone alone says which goal an issue serves. A label that repeats a milestone (the same name, or a number that follows the milestones, such as `goal-2` beside milestone 2) is a second place for the same fact. List each such label with its issues. In the same table, propose to set the milestone on every issue that carries the label and has no milestone, to name the issues where label and milestone disagree and ask which is right, and then to delete the label (`gh label delete <name> --yes`). Create no goal label yourself.
+
 Done when `gh issue list --state open --json number,labels` shows one priority label and one work state on every open issue the user did not strike.
 
 ## 8. Tickets from parallax

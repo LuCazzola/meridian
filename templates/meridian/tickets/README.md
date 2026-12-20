@@ -37,6 +37,8 @@ python3 .skills/meridian/tools/set_state.py --unblock    # release what no longe
   request, one line per issue. `close_ticket.py` is for issues that turn out wrong or not
   planned: it closes them as `not planned` and needs `--comment` saying why. `--reason completed`
   is for an issue that was fixed without such a line.
+- The goal an issue serves is said by its **milestone**, and by nothing else. No label repeats
+  a milestone: two places for one fact drift apart.
 - Moving a ticket between an idea and an issue (`--tier`) opens it in the new place and closes
   it in the old one.
 
