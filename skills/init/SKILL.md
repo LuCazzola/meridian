@@ -35,9 +35,21 @@ Fill `[checks]` in `meridian.toml`: `fast` holds what takes seconds (lint, a doc
 - `python3 docs/parallax/tools/check_docs.py` belongs in `fast`.
 - The strict docs build, `python3 docs/parallax/tools/serve.py --build`, belongs in `full`. Through `uvx` the build writes a tool folder. When `docs/parallax/tools/serve.py` does not set `UV_TOOL_DIR` itself (`grep -c UV_TOOL_DIR docs/parallax/tools/serve.py` prints 0), write the check as `UV_TOOL_DIR="$PWD/<a folder git ignores>/uv-tools" python3 docs/parallax/tools/serve.py --build`. A sandboxed session then needs no write access to `~/.local/share/uv/tools`, where other projects' tools live.
 
-## 4. Install
+## 4. Agree on the ticket gate
 
-1. Copy `templates/meridian/` to `.skills/meridian/`. Set `source_roots` to the package roots you found.
+`[tickets] auto_file_issues` decides when a session files a GitHub issue without asking. Run `gh repo view --json visibility`, then ask it as a question; do not leave the default in silently. Give this table, with the row for this repository's visibility marked:
+
+| Value | In a session with a person | In an unattended session (a scheduled agent) |
+|---|---|---|
+| `always` | Files the issue | Files the issue. On a public repository, paths and behaviour are published with nobody reading them first |
+| `private` (default) | Private repository: files. Public: shows the draft and asks | Private repository: files the issue. Public: nobody can answer, so it files an idea, and no issue appears |
+| `never` | Shows the draft and asks | Files an idea, and no issue appears |
+
+Say the consequence plainly: where the gate asks first, scheduled agents open no issues by themselves, and what they notice lands in the ideas table until a person or a triage moves it. A user who runs scheduled agents on a public repository and wants their findings as issues chooses `always`.
+
+## 5. Install
+
+1. Copy `templates/meridian/` to `.skills/meridian/`. Set `source_roots` to the package roots you found, and `[tickets] auto_file_issues` to the agreed value.
 2. Write the agreed `RULES.md`.
 3. Hooks: with no hook setup present, copy `templates/githooks/pre-push` to `.githooks/` and ask before running `git config core.hooksPath .githooks`. With one present, add `python3 .skills/meridian/tools/check.py` to it instead.
 4. Copy the issue and pull-request templates into `.github/`, merging with existing ones.
@@ -46,13 +58,13 @@ Fill `[checks]` in `meridian.toml`: `fast` holds what takes seconds (lint, a doc
 
 Done when `python3 .skills/meridian/tools/check.py --list` prints the agreed fast checks and `python3 .skills/meridian/tools/check.py` passes, or you can name the check that fails and why.
 
-## 5. Labels
+## 6. Labels
 
 With `gh` available, create the priority labels (`Prio:CRITICAL`, `Prio:HIGH`, `Prio:WANTED`, `Prio:MINOR`) and one label per work state, named as `[labels]` in `meridian.toml` says (the label of `ready-for-human` is `needs-human` by default). Where the repository already uses other names for a state, map to them in `[labels]` and create nothing. Ask first on a public repository.
 
 A state has one label. Run `python3 .skills/meridian/tools/set_state.py --stray`: it lists each label of the repository that means a work state under a name `[labels]` does not use (for example a literal `ready-for-human` beside `needs-human`). For each, say which issues carry it, move those issues with `set_state.py` to the state they are in, and offer to delete the label (`gh label delete <name> --yes`). Delete nothing without a yes.
 
-## 6. Tickets from parallax
+## 7. Tickets from parallax
 
 When `docs/parallax/tools/open_ticket.py` exists, the repository holds tickets set up by an older parallax. Offer to move them:
 
@@ -63,6 +75,6 @@ When `docs/parallax/tools/open_ticket.py` exists, the repository holds tickets s
 
 GitHub issues need no migration: the labels and body format are the same.
 
-## 7. Report
+## 8. Report
 
 List what was installed, each rule with its enforcement, and the rules left at "Judgement" that would be cheap to enforce.

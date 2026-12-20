@@ -23,6 +23,6 @@ Keep the thought and carry on with the task at hand. Capture here; designing the
 | `never` | any | Show the draft and ask first |
 | any | not on GitHub | Offer an idea instead |
 
-   An issue on a public repo publishes paths and behaviour under the user's name, and that is hard to undo. The gate holds under time pressure. In a session where nobody can answer, file an `idea` instead and name the tier you would have chosen.
+   An issue on a public repo publishes paths and behaviour under the user's name, and that is hard to undo. The gate holds under time pressure. In a session where nobody can answer, a row that says "ask first" means: file an `idea` instead and name the tier you would have chosen.
 
 4. **File it** with `python3 .skills/meridian/tools/open_ticket.py`, and report the ID.
