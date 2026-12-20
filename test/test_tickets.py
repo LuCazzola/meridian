@@ -16,6 +16,7 @@ case "$1 $2" in
   "repo view") [ -z "$GH_NO_REPO" ] ;;
   "issue create") echo https://github.com/o/r/issues/7 ;;
   "issue view") cat "$GH_VIEW" ;;
+  "issue list") cat "$GH_LIST" 2>/dev/null ;;
 esac
 """
 
@@ -39,7 +40,7 @@ class Tickets(unittest.TestCase):
         self.log = Path(tmp.name) / "gh.log"
         self.view = Path(tmp.name) / "view.json"
         self.env = {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}", "GH_LOG": str(self.log),
-                    "GH_VIEW": str(self.view)}
+                    "GH_VIEW": str(self.view), "GH_LIST": str(Path(tmp.name) / "list.json")}
 
     def run_script(self, name, *args, **env):
         return subprocess.run([sys.executable, str(self.meridian / "tools" / f"{name}_ticket.py"), *args],
@@ -89,6 +90,34 @@ class Tickets(unittest.TestCase):
         self.view_issue(["Prio:WANTED", "needs-triage"])
         self.assertEqual(self.run_script("edit", "#7", "--tier", "high").returncode, 0)
         self.assertIn("--add-label Prio:HIGH --remove-label Prio:WANTED", self.calls())
+
+    def open_issues(self, *issues):
+        Path(self.env["GH_LIST"]).write_text(json.dumps([{"number": n, "title": t, "body": b} for n, t, b in issues]))
+
+    def test_an_issue_with_a_similar_title_is_not_opened_twice(self):
+        self.open_issues((3, "The parser drops the last line", "**Where:** `top.py`"), (4, "Slow start", ""))
+        out = self.run_script("open", "wanted", "the parser drops the last line.", "top.py")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("#3", out.stderr)
+        self.assertIn("gh issue comment 3", out.stderr)
+        self.assertNotIn("issue create", self.calls())
+
+    def test_an_issue_with_the_same_error_text_is_not_opened_twice(self):
+        self.open_issues((5, "Crash on load", "### Observed\nKeyError: 'bind_pose' in load_rig() at line 40"))
+        out = self.run_script("open", "critical", "Import fails.\nKeyError: 'bind_pose' in load_rig() at line 40", "top.py",
+                              "--title", "Import fails on a new rig")
+        self.assertNotEqual(out.returncode, 0)
+        self.assertIn("#5", out.stderr)
+
+    def test_new_opens_the_issue_beside_a_similar_one(self):
+        self.open_issues((3, "The parser drops the last line", ""))
+        out = self.run_script("open", "wanted", "the parser drops the last line.", "top.py", "--new")
+        self.assertEqual(out.stdout.strip(), "#7", out.stderr)
+
+    def test_a_different_issue_opens(self):
+        self.open_issues((3, "The parser drops the last line", "x"))
+        out = self.run_script("open", "wanted", "it broke", "top.py")
+        self.assertEqual(out.stdout.strip(), "#7", out.stderr)
 
     def test_where_path_resolves_through_source_roots(self):
         out = self.run_script("open", "idea", "x", "pkg/a.py")

@@ -16,7 +16,7 @@ Open, edit and close tickets only with these scripts, run where `gh` is logged i
 
 ```bash
 python3 .skills/meridian/tools/open_ticket.py <critical|high|wanted|minor|idea> "<issue>" <path> [<path> ...] \
-    [--title "<title>"] [--repro "<command>"] [--cause "<guess>"]
+    [--title "<title>"] [--repro "<command>"] [--cause "<guess>"] [--new]
 python3 .skills/meridian/tools/edit_ticket.py <ID|#N> [--tier <tier>] [--issue "<issue>"] [--where <path> ...] \
     [--repro "<command>"] [--cause "<guess>"] [--verified "<evidence>" [--state <state>] [--comment "<why>"]]
 python3 .skills/meridian/tools/close_ticket.py <ID|#N> [...] [--reason completed] [--comment "<why>"]  # --comment required for issues
@@ -30,6 +30,9 @@ python3 .skills/meridian/tools/set_state.py --unblock    # release what no longe
 - An issue keeps apart what was **Observed** (`<issue>`: facts only), how to **Reproduce** it
   (`--repro`: a command) and the **Suspected cause** (`--cause`), because the guessed cause is
   the part most often wrong.
+- `open_ticket.py` opens no duplicate: when an open issue has a similar title or the same error
+  text, it stops and names that issue. Comment there with what is new, or pass `--new` when the
+  issue is a different one.
 - A fix closes its issue through `Fixes #N: <what fixed it>` in the commit message or pull
   request, one line per issue. `close_ticket.py` is for issues that turn out wrong or not
   planned: it closes them as `not planned` and needs `--comment` saying why. `--reason completed`
