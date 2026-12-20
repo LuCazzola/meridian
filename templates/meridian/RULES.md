@@ -50,7 +50,7 @@ Kinds of test file this repository accepts: <!-- filled in by /meridian:init -->
 | D1 | Question whether new code is needed at all; prefer reuse or the smallest change that solves the actual problem. | Code that is not written has no bugs. | Judgement |
 | D2 | Before building anything bigger than a helper, look for an existing tool in the libraries already in use and in well-known open source. Report what was found and why it fits or does not. | The subsystem often exists. | Judgement |
 | D3 | A comment states a non-obvious constraint in one to three lines. | A wall of text is skipped as fast as no comment. | Judgement |
-| D4 | When a requirement, scope or design choice is unclear, stop and ask. An unattended session moves the issue to `ready-for-human` with the question. | A guess is cheaper to prevent than to undo. | Judgement |
+| D4 | Ask the human only for what only the human can give: an account, a payment, a licence or licensed files, a new dependency, or a change to a file only the human changes. An unattended session moves such an issue to `ready-for-human` with the question. Any other unclear requirement, scope or design choice is decided by the session: it takes the option easiest to undo, and the pull request states the choice and the reason. What another issue can deliver (a missing tool, missing data, a failing check) is a blocker, not a question: the issue becomes `blocked` on that issue. | The human's time is the scarcest resource; a stated choice that is easy to undo costs less than a question that waits a day. | Judgement |
 
 ## Project rules
 

@@ -50,7 +50,7 @@ state's label is its name, except `ready-for-human`, whose label is `needs-human
 | `needs-triage` | Not yet reproduced or evaluated. Every new issue starts here. | Evidence exists (a failing test, or a command and its output) and the triage reached a state: `edit_ticket.py --verified "<evidence>" --state <state>` |
 | `needs-info` | Waiting on whoever reported it | The question on the issue is answered |
 | `ready-for-agent` | Fully specified, with acceptance checks; an agent may take it | Someone claims it |
-| `ready-for-human` | Needs a person: a decision, a secret, hardware | The person acts and says so on the issue |
+| `ready-for-human` | Needs what only a person can give: an account, a payment, a licence, a new dependency, hardware, a decision that is theirs | The person acts and says so on the issue |
 | `blocked` | Waits for another issue to close: a missing tool, missing data, a failing check | Every blocker is closed: `set_state.py --unblock` moves it to `ready-for-agent` if it was ready or claimed, else to `needs-triage` |
 | `in-progress` | Claimed; a branch exists | Its pull request opens |
 | `in-review` | Pull request open | It merges, or review sends it back |

@@ -136,7 +136,7 @@ Shipped as a starting set; `init` proposes them and the user keeps, edits or dro
 | Question whether new code is needed; prefer the smallest change. | Judgement |
 | Before building anything bigger than a helper, look for an existing tool and report what was found. | Judgement |
 | A comment states a non-obvious constraint in one to three lines. | Judgement |
-| When scope or a design choice is unclear, stop and ask. Unattended: mark the issue `ready-for-human`. | Judgement |
+| Ask the human only for what only the human can give (an account, a payment, a licence, a new dependency, a file only the human changes). Any other unclear choice is decided by the session, the option easiest to undo, stated in the pull request. A blocker another issue can remove makes the issue `blocked`, not `ready-for-human`. | Judgement |
 
 Docs rules are parallax's and are not restated here.
 
@@ -157,7 +157,7 @@ meridian adds the work states, so that the life of an issue is defined in one pl
 | `needs-triage` | Not yet reproduced or evaluated |
 | `needs-info` | Waiting on the reporter |
 | `ready-for-agent` | Fully specified, with acceptance checks; an agent may take it |
-| `ready-for-human` | Needs a person: a decision, a secret, hardware |
+| `ready-for-human` | Needs what only a person can give: an account, a payment, a licence, a new dependency, hardware, a decision that is theirs |
 | `blocked` | Waits for another issue to close; `set_state.py --unblock` releases it |
 | `in-progress` | Claimed; a branch exists |
 | `in-review` | Pull request open |
