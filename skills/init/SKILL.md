@@ -64,7 +64,21 @@ With `gh` available, create the priority labels (`Prio:CRITICAL`, `Prio:HIGH`, `
 
 A state has one label. Run `python3 .skills/meridian/tools/set_state.py --stray`: it lists each label of the repository that means a work state under a name `[labels]` does not use (for example a literal `ready-for-human` beside `needs-human`). For each, say which issues carry it, move those issues with `set_state.py` to the state they are in, and offer to delete the label (`gh label delete <name> --yes`). Delete nothing without a yes.
 
-## 7. Tickets from parallax
+## 7. Open issues
+
+An issue with no priority label or no work state is invisible to the triage and to anything that plans from the labels. So a repository that already has open issues gets them into meridian's notation here.
+
+1. Read every open issue: `gh issue list --state open --limit 500 --json number,title,body,labels,milestone,comments`.
+2. For each issue, propose only what is missing:
+   - **One priority label** (`Prio:CRITICAL`, `Prio:HIGH`, `Prio:WANTED` or `Prio:MINOR`), chosen from the issue's text by the definitions in `.skills/meridian/tickets/README.md`. An issue with two keeps the higher one.
+   - **One work state.** `needs-triage` when you are unsure. `blocked` when a comment says the issue waits for another open issue. Never `ready-for-agent` without the user's yes for that issue.
+   - **The body sections** (`**Where:**`, `### Observed`, `### Reproduce`, `### Suspected cause`), only when each can be read from the issue as written. Otherwise the body stays as it is and the issue gets `needs-triage`.
+3. Show the whole proposal as one table: issue, title, labels to add, labels to remove, body rewritten or not. The user may strike rows. Apply nothing before a yes.
+4. Apply it: a priority label with `gh issue edit <n> --add-label … --remove-label …`, a body with `gh issue edit <n> --body-file <file>`, and a work state only with `python3 .skills/meridian/tools/set_state.py` (for `blocked`, with `--blocked-by`).
+
+Done when `gh issue list --state open --json number,labels` shows one priority label and one work state on every open issue the user did not strike.
+
+## 8. Tickets from parallax
 
 When `docs/parallax/tools/open_ticket.py` exists, the repository holds tickets set up by an older parallax. Offer to move them:
 
@@ -75,6 +89,6 @@ When `docs/parallax/tools/open_ticket.py` exists, the repository holds tickets s
 
 GitHub issues need no migration: the labels and body format are the same.
 
-## 8. Report
+## 9. Report
 
 List what was installed, each rule with its enforcement, and the rules left at "Judgement" that would be cheap to enforce.
