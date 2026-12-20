@@ -19,7 +19,7 @@ python3 .skills/meridian/tools/open_ticket.py <critical|high|wanted|minor|idea> 
     [--title "<title>"] [--repro "<command>"] [--cause "<guess>"]
 python3 .skills/meridian/tools/edit_ticket.py <ID|#N> [--tier <tier>] [--issue "<issue>"] [--where <path> ...] \
     [--repro "<command>"] [--cause "<guess>"] [--verified "<evidence>"]
-python3 .skills/meridian/tools/close_ticket.py <ID|#N> [...] [--reason "not planned"] [--comment "<why>"]  # --comment required for issues
+python3 .skills/meridian/tools/close_ticket.py <ID|#N> [...] [--reason completed] [--comment "<why>"]  # --comment required for issues
 python3 .skills/meridian/tools/set_state.py <#N> <state> [--comment "<why>"]
 ```
 
@@ -30,7 +30,8 @@ python3 .skills/meridian/tools/set_state.py <#N> <state> [--comment "<why>"]
   the part most often wrong.
 - A fix closes its issue through `Fixes #N: <what fixed it>` in the commit message or pull
   request, one line per issue. `close_ticket.py` is for issues that turn out wrong or not
-  planned, and needs `--comment` saying why.
+  planned: it closes them as `not planned` and needs `--comment` saying why. `--reason completed`
+  is for an issue that was fixed without such a line.
 - Moving a ticket between an idea and an issue (`--tier`) opens it in the new place and closes
   it in the old one.
 

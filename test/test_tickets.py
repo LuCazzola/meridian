@@ -111,7 +111,11 @@ class Tickets(unittest.TestCase):
         self.assertNotEqual(self.run_script("close", "#7").returncode, 0)
         self.assertEqual(self.calls(), "")
         self.assertEqual(self.run_script("close", "#7", "--comment", "wrong").returncode, 0)
-        self.assertIn("issue close 7", self.calls())
+        self.assertIn("issue close 7 --reason not planned", self.calls())
+
+    def test_close_as_completed_must_be_asked_for(self):
+        self.assertEqual(self.run_script("close", "#7", "--reason", "completed", "--comment", "fixed in abc").returncode, 0)
+        self.assertIn("issue close 7 --reason completed", self.calls())
 
     def test_close_idea_removes_row(self):
         tid = self.open_idea()
