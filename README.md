@@ -1,19 +1,14 @@
 <p align="center"><img src="assets/logo.svg" alt="Meridian logo" width="110"></p>
 
-<h1 align="center">Rules your agents cannot forget.</h1>
+<h1 align="center">Meridian</h1>
 
 <p align="center">
-Development rules for a repo, each tied to the thing that checks it.<br>
-A Claude Code plugin. Everything it installs is a file in your repo.
+<i><b>meridian</b>, noun: the line a position is measured against.</i>
 </p>
 
-<p align="center">
-<a href="#install">Install</a> ·
-<a href="docs/design.md">Design</a> ·
-<a href="CHANGELOG.md">Changelog</a>
-</p>
-
-> **meridian**, *noun*: the line a position is measured against.
+Meridian is a Claude Code plugin. It writes down how a repo is developed, as rules that each name
+what checks them, and it keeps tickets with one priority and one work state. Everything it
+installs is a file in your repo.
 
 ## The one hard rule
 
