@@ -1,27 +1,44 @@
-<p align="center"><img src="assets/logo.svg" alt="Meridian logo" width="120"></p>
+<p align="center"><img src="assets/logo.svg" alt="Meridian logo" width="110"></p>
 
-# Meridian
+<h1 align="center">Rules your agents cannot forget.</h1>
+
+<p align="center">
+Development rules for a repo, each tied to the thing that checks it.<br>
+A Claude Code plugin. Everything it installs is a file in your repo.
+</p>
+
+<p align="center">
+<a href="#install">Install</a> ·
+<a href="docs/design.md">Design</a> ·
+<a href="CHANGELOG.md">Changelog</a>
+</p>
 
 > **meridian**, *noun*: the line a position is measured against.
 
-Development rules that each name what enforces them.
-
-## A line to measure against
-
-A star has no position until you measure it against a line. A change is the same: "good" means
-nothing until there is a rule to hold it against.
-
-Most repos have such rules, but as habits. An agent cannot follow a habit it was never told.
-Meridian is a Claude Code plugin that writes the rules down, and ties each one to the thing that
-checks it.
-
-## The hard rule
+## The one hard rule
 
 **Every rule names what enforces it.**
 
-- A lint rule, a test, a hook, or a question in the pull-request template.
-- Or, said openly: nothing but judgement.
-- A rule moves up that ladder when something is built to enforce it.
+Most repos have rules as habits. An agent cannot follow a habit it was never told, and a person
+forgets one under pressure. Meridian writes each rule down in one table, with its reason and its
+check:
+
+| ID | Rule | Why | Enforced by |
+|---|---|---|---|
+| T2 | A test is never edited to make it pass. | An edited test hides the regression it was there to catch. | Review question |
+| L4 | An API that was removed is banned by lint, with a message naming what replaced it. | It otherwise returns through old habits and old examples. | Lint |
+| L3 | An architecture rule (import layers, file layout, naming) is a test. | Prose about structure drifts; a test does not. | Test |
+| T6 | Verify end to end before calling something done. | Compiling is not working. | Judgement |
+
+The last column is a ladder. A rule moves up when something is built to enforce it:
+
+```text
+Lint  >  Test  >  Hook / CI  >  Review question  >  Judgement
+strongest                                           said openly: nothing checks it
+```
+
+A script keeps the table honest. `check_rules.py` fails when a row cites a test that is gone, or
+when a rule test has no row.
 
 ## Install
 
@@ -36,28 +53,57 @@ Then, in your repo:
 /meridian:init
 ```
 
-## What you get
+It reads how the repo already works, proposes rules, and installs only what you accept. Run it
+again after a plugin update: it shows what changed and replaces nothing without a yes.
 
-Everything lives in `.skills/meridian/`:
+## Tickets that say where they stand
 
-| File | Holds |
+Work that is left undone becomes a ticket: a GitHub issue, or a row in a table of ideas when
+GitHub is not there. Each issue has one priority and one work state, and the scripts keep it so.
+
+```mermaid
+flowchart LR
+  T[needs-triage] --> A[ready-for-agent]
+  T --> H[needs-human]
+  T --> I[needs-info]
+  A --> P[in-progress] --> R[in-review] --> D([merged])
+  R --> C[changes-requested] --> P
+  A -.-> B[blocked] -.-> A
+```
+
+| Priority | Means |
 |---|---|
-| `RULES.md` | The rules, each with its reason and what enforces it |
-| `meridian.toml` | The check commands, fast and full, and the label names |
-| `tickets/` | How tickets work, and a table of ideas |
-| `tools/` | The check script, the rule-table check and the ticket scripts. They need only Python and `gh` |
+| `Prio:CRITICAL` | Breaks a run, or may harm people, systems or data |
+| `Prio:HIGH` | To be solved first, though it breaks nothing |
+| `Prio:WANTED` | Worth doing, not urgent |
+| `Prio:MINOR` | Small, cheap fixes |
 
-Outside that folder: a pre-push hook in `.githooks/`, and a bug template and a pull-request
-template in `.github/`.
+- An issue never shows two states: `set_state.py` removes the old label when it sets the new one.
+- A task that waits for another issue is `blocked`, and is released when that issue closes.
+- A ticket is not opened twice: `open_ticket.py` looks for a duplicate first.
+
+## What lands in your repo
+
+```text
+.skills/meridian/
+  RULES.md          the rules, each with its reason and what enforces it
+  meridian.toml     the check commands, fast and full, and the label names
+  tickets/          how tickets work, and the table of ideas
+  tools/            check.py, check_rules.py and the ticket scripts
+.githooks/pre-push  runs the fast checks
+.github/            a bug template and a pull-request template
+```
+
+The tools need only Python and `gh`. Nothing runs on a server.
 
 ## The skills
 
-| Skill | Runs | Does |
+| Skill | When | Does |
 |---|---|---|
-| `meridian:init` | Once, by you, and again after a plugin update | Reads how the repo already works, proposes rules, installs what you accept. On a repo that has Meridian it shows what is new and applies what you accept |
-| `meridian:rule` | When you want a rule | Adds or strengthens a rule, and proves that its check bites |
-| `meridian:ticket` | When something is left undone | Files it: an issue, or a row in the ideas table |
-| `meridian:triage` | When issues pile up | Moves an issue between work states, up to "ready for an agent" |
+| `meridian:init` | Once, and again after a plugin update | Proposes rules from how the repo works, installs what you accept |
+| `meridian:rule` | You want a rule | Adds or strengthens a rule, and proves that its check bites |
+| `meridian:ticket` | Something is left undone | Files it: an issue, or a row in the ideas table |
+| `meridian:triage` | Issues pile up | Moves an issue between work states, up to "ready for an agent" |
 
 Claude starts `ticket` and `triage` by itself when the moment fits.
 
@@ -66,12 +112,13 @@ Claude starts `ticket` and `triage` by itself when the moment fits.
 Meridian is one of three plugins. Each works alone, and they use each other when a repo has them.
 
 - [parallax](https://github.com/LuCazzola/parallax): docs that follow the code.
-- [pulsar](https://github.com/LuCazzola/pulsar): agents that work on the repo while you sleep.
-  They obey Meridian's rules and use its work states.
+- [pulsar](https://lucazzola.github.io/pulsar/): agents that work on the repo while you sleep.
+  They obey Meridian's rules and move issues through its work states.
 
 ## Status
 
-Unit-tested, and in use on one real repo with scheduled agents. [CHANGELOG.md](CHANGELOG.md) lists what that first run changed. Expect faults.
+Unit-tested, and in use on one real repo with scheduled agents. [CHANGELOG.md](CHANGELOG.md) lists
+what that first run changed. Expect faults.
 
 ## Requirements
 
